@@ -1,0 +1,28 @@
+{
+  "field": {
+    "matched": true,
+    "prior": {
+      "completed": 212,
+      "travel_collapse": 348,
+      "wipe": 40
+    },
+    "replay": {
+      "completed": 212,
+      "travel_collapse": 348,
+      "wipe": 40
+    }
+  },
+  "sanctuary": {
+    "matched": true,
+    "prior": {
+      "completed": 230,
+      "travel_collapse": 338,
+      "wipe": 32
+    },
+    "replay": {
+      "completed": 230,
+      "travel_collapse": 338,
+      "wipe": 32
+    }
+  }
+}

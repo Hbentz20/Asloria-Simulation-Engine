@@ -1,0 +1,612 @@
+[
+  {
+    "filename": "accept.py",
+    "sha256": "752a6fe6b5660ab84cdb64a0f236ee2442f841ae5fc265c33d99c81f13e288f2",
+    "suite_ids": "NAT",
+    "classification": "baseline",
+    "role": "test",
+    "evidence_and_features": "Native I5 using original frozen integration ledger.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/native/accept.py"
+  },
+  {
+    "filename": "asloria_cold_exposure_v02_fixture.py",
+    "sha256": "1bec90b050f4142ead8336d686da37573693af95cf83cee69c664c99dec05f7c",
+    "suite_ids": "COLD1",
+    "classification": "historical",
+    "role": "test",
+    "evidence_and_features": "Standalone cold v0.2 resolver. Five boundaries.",
+    "scope": "saved only",
+    "example": "Library:/Asloria/asloria_cold_exposure_v02_fixture.py"
+  },
+  {
+    "filename": "asloria_cold_exposure_v02_fixture_revised.py",
+    "sha256": "797e6cc9a8eb9df008a1e0c4f55b6db31427ac253abef7d43f71a17a8f7d24e7",
+    "suite_ids": "COLD2",
+    "classification": "experiment",
+    "role": "test",
+    "evidence_and_features": "Revised cold cases with 86 explicit checks.",
+    "scope": "saved only",
+    "example": "Library:/Asloria/asloria_cold_exposure_v02_fixture_revised.py"
+  },
+  {
+    "filename": "asloria_cold_exposure_v02_v2_c2_fixture.py",
+    "sha256": "3121fa71d13f978f485048ad73855cfdcff642049dab2faace4dc825f5a5d569",
+    "suite_ids": "COLD3",
+    "classification": "experiment",
+    "role": "test",
+    "evidence_and_features": "V2/C2 sequence probabilities and adapted explicit cases.",
+    "scope": "saved only",
+    "example": "Library:/Asloria/asloria_cold_exposure_v02_v2_c2_fixture.py"
+  },
+  {
+    "filename": "augment.py",
+    "sha256": "cf630a3cdf7ad7532788ad01c00e8ab687045a5a2a8419a9fac9cdd307cf6369",
+    "suite_ids": "GATE",
+    "classification": "historical",
+    "role": "authoring only",
+    "evidence_and_features": "One-off run.py text writer. Exclude from replay.",
+    "scope": "scratch only",
+    "example": "/workspace/scratch/0f237bc3a819/augment.py"
+  },
+  {
+    "filename": "build_report.py",
+    "sha256": "e44c6bf9a09e9c4a659565b2b56b8f0777473923bc8523b6d77c062f9e3861b6",
+    "suite_ids": "STAB",
+    "classification": "historical",
+    "role": "renderer",
+    "evidence_and_features": "Read stabilization results JSON.",
+    "scope": "scratch only",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-stabilization/build_report.py"
+  },
+  {
+    "filename": "build_report.py",
+    "sha256": "f0a122b2e662a03c93e76966ab0a3ca6ed6ce42482348b112f915cad286e575f",
+    "suite_ids": "V02",
+    "classification": "historical",
+    "role": "renderer",
+    "evidence_and_features": "Read travel_v02_results.json.",
+    "scope": "scratch only",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-v02/build_report.py"
+  },
+  {
+    "filename": "calibration_engine.py",
+    "sha256": "1ce0db17bb2684fecd0f83357bd276f73ee3b6ad48da3085edbdbf7ff34b7e14",
+    "suite_ids": "HP",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "December review descendant inferred from review brief and mirror suite. Multiplicative HP, optional add mode, expedition, rest, injury and Momentum switches.",
+    "scope": "saved and scratch",
+    "example": "Library:/Asloria/Calibration Engine Review/calibration_engine.py"
+  },
+  {
+    "filename": "calibration_engine.py",
+    "sha256": "6868c00cd5aad36da79f08ad8a30ec9b6acb284904ef794c1eb7249f360decac",
+    "suite_ids": "OCT",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "Legacy additive HP, fight, positional, declare-then-act and wheel. October 16 header, October 20 project model. See README and review brief.",
+    "scope": "saved and scratch",
+    "example": "Library:/Asloria/calibration_engine.py"
+  },
+  {
+    "filename": "calibration_engine.py",
+    "sha256": "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051",
+    "suite_ids": "NAT CTL",
+    "classification": "candidate",
+    "role": "module",
+    "evidence_and_features": "Native opt-in positional events. Identical in native and controlled trees. Needs versioned sidecars for U1.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/native/driver/calibration_engine.py"
+  },
+  {
+    "filename": "calibration_engine.py",
+    "sha256": "7d22bcb032f758dda25fc3239ab3c490f4028c5d56c729207178a77f85f3af06",
+    "suite_ids": "F7 STAB",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "Shove and Momentum trigger off by default. Patched build named in F7 report.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-v02/sims/calibration_engine.py"
+  },
+  {
+    "filename": "calibration_engine_c3e39f92.py",
+    "sha256": "c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6",
+    "suite_ids": "CAM",
+    "classification": "baseline",
+    "role": "module",
+    "evidence_and_features": "Combined patch and supplied snapshot. Shove-era behavior plus legacy, threat and never medical policies. Historical campaign control.",
+    "scope": "saved and scratch",
+    "example": "Library:/calibration_engine_c3e39f92.py"
+  },
+  {
+    "filename": "candidate.py",
+    "sha256": "d41716d138a9cd5c68892a1b4ef5d41c6fd605a974b3d5dbb4cad17531e21804",
+    "suite_ids": "GATE",
+    "classification": "experiment",
+    "role": "module",
+    "evidence_and_features": "M16 pace change alternative. No rule adoption.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/GateA/candidate.py"
+  },
+  {
+    "filename": "cases.py",
+    "sha256": "621eeca7edd349b12700799d39ee4235c554eaafbe39554a9d7b784622a55c89",
+    "suite_ids": "REF",
+    "classification": "baseline",
+    "role": "module",
+    "evidence_and_features": "U1 frozen cases and fields.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/U1/cases.py"
+  },
+  {
+    "filename": "check.py",
+    "sha256": "5a448ee864a358f8b431ae95ebf6158098078056519bc5f0cacd3e9a5608a736",
+    "suite_ids": "NAT",
+    "classification": "baseline",
+    "role": "test",
+    "evidence_and_features": "Baseline import, disabled controls, adapter replay, native acceptance.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/native/check.py"
+  },
+  {
+    "filename": "check_engine.py",
+    "sha256": "301f9fc69041df1ec0739d31d57b5beb6167e279266f06a1e6fe35b3d6a5d5a6",
+    "suite_ids": "HP",
+    "classification": "historical",
+    "role": "test",
+    "evidence_and_features": "14 unittest methods with dynamic legacy sibling and 3000-fight seeded mirror. No saved complete transcript located.",
+    "scope": "scratch only",
+    "example": "/workspace/scratch/c205d074bf40/calibration-review/check_engine.py"
+  },
+  {
+    "filename": "check_fixture.py",
+    "sha256": "a555fc4841680ddf768e1de53b60ab2a47ab8760a29ac57de636bd7ff9333aca",
+    "suite_ids": "CMD",
+    "classification": "experiment",
+    "role": "script",
+    "evidence_and_features": "Command protocol checks. Reads evidence.json. No combat.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/e75a16e5f987/command-experiment/check_fixture.py"
+  },
+  {
+    "filename": "desk_replay.py",
+    "sha256": "5a06ca71209bcbbcdc0a727964ebf6effeb0373be8e65379d42acdb7613e2120",
+    "suite_ids": "DESK",
+    "classification": "experiment",
+    "role": "script",
+    "evidence_and_features": "Six scripted paired recovery cases. Independent HP and medical model.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/ASL-EXP-001-RECOVERY-AB-v0.1/desk_replay.py"
+  },
+  {
+    "filename": "evacuation.py",
+    "sha256": "54f37f34a414354beb49b962cb7af61933176dfb36ea98f34d4cfdb1cd92dbb6",
+    "suite_ids": "ADAPT NAT",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "Original evacuation session over campaign Fighter, travel and stabilization.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/integration/evacuation.py"
+  },
+  {
+    "filename": "evacuation.py",
+    "sha256": "da081d0b1f76d13e23c87e4124b6666a07546b63011901442bdc1cafd44b56ae",
+    "suite_ids": "CTL",
+    "classification": "candidate",
+    "role": "module",
+    "evidence_and_features": "Controlled session. Bleeding condition removal, qualified Brief Rest, explicit unsupported branches.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/controlled/sims/evacuation.py"
+  },
+  {
+    "filename": "exposure_overlay.py",
+    "sha256": "f9c90f4a943f41a41d736a60d82fc8b6d77ba868ef749b464d9073e629e5999d",
+    "suite_ids": "ENV",
+    "classification": "experiment",
+    "role": "script",
+    "evidence_and_features": "Environmental Exposure v0.1. Patched campaign siblings and campaign-results.json required.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/84c0ba0a8788/exposure-overlay/replay/sims/exposure_overlay.py"
+  },
+  {
+    "filename": "fixtures.py",
+    "sha256": "9c5a6bd845186831e4d9407f392a93dcca6a4e9cecb16764248ad4e46fad1501",
+    "suite_ids": "ADAPT",
+    "classification": "baseline",
+    "role": "module",
+    "evidence_and_features": "Scripted scenes.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/integration/fixtures.py"
+  },
+  {
+    "filename": "ledger.py",
+    "sha256": "39d9b0f3664fbe05243504cec3da9a0f545fc246c47da512737c71911b7a53a3",
+    "suite_ids": "GATE",
+    "classification": "historical",
+    "role": "renderer",
+    "evidence_and_features": "Gate A offline ledger generator.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/GateA/ledger.py"
+  },
+  {
+    "filename": "ledger.py",
+    "sha256": "5c1b1d8ef5f2db9aff2f7f18066135d1fde88b7e97e1453e72967387326a08e2",
+    "suite_ids": "ADAPT",
+    "classification": "baseline",
+    "role": "renderer",
+    "evidence_and_features": "Adapter HTML.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/integration/ledger.py"
+  },
+  {
+    "filename": "make_report.py",
+    "sha256": "e4b099c6e2ea8895d982aa5250ac6fc7276631cb4ecda63e4c46fc8f8b36ac49",
+    "suite_ids": "ENV",
+    "classification": "experiment",
+    "role": "renderer",
+    "evidence_and_features": "Reads relative results directory. Writes report in parent.",
+    "scope": "scratch only",
+    "example": "/workspace/scratch/84c0ba0a8788/exposure-overlay/make_report.py"
+  },
+  {
+    "filename": "model.py",
+    "sha256": "a6e1f2dbb6275cd09d4a8822bbe8faef95b59552de4ac1434ca5378328eb8409",
+    "suite_ids": "REF",
+    "classification": "baseline",
+    "role": "module",
+    "evidence_and_features": "Isolated U1 state model. No production driver.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/U1/model.py"
+  },
+  {
+    "filename": "phase4_expanded_validation.py",
+    "sha256": "4aa4e1c21162a48fe764dcaa7602aa52649a02b089498b96c07a794d61f234bd",
+    "suite_ids": "EXP",
+    "classification": "experiment",
+    "role": "script",
+    "evidence_and_features": "Expanded recovery with reset counter and regression gates. Requires exact sibling engine.",
+    "scope": "saved only",
+    "example": "Library:/Asloria/phase4_expanded_validation.py"
+  },
+  {
+    "filename": "phase4_medical_policy_diagnostic.py",
+    "sha256": "c7c8b74fd9c30c888b425e88d13c26ee3de145645e5895a4e42ccac276608935",
+    "suite_ids": "MED",
+    "classification": "experiment",
+    "role": "script",
+    "evidence_and_features": "In-memory first bind substitution on 1ce0db17 text. Expanded output directory required.",
+    "scope": "saved only",
+    "example": "Library:/Asloria/phase4_medical_policy_diagnostic.py"
+  },
+  {
+    "filename": "phase4_recovery_pilot.py",
+    "sha256": "4eecc6dfd7e7025adcab5ee3944a85631beda3a4eae9f345e79dbd9a7fc7a427",
+    "suite_ids": "PILOT",
+    "classification": "historical",
+    "role": "script",
+    "evidence_and_features": "Recovery pilot imports sibling or --engine by path. Turn metric superseded.",
+    "scope": "saved only",
+    "example": "Library:/Asloria/phase4_recovery_pilot.py"
+  },
+  {
+    "filename": "preflight.py",
+    "sha256": "cfdd10af648c718d1320ebf87ebf0c9780c802ddbe3309d3db67a4defebe3660",
+    "suite_ids": "GATE",
+    "classification": "historical",
+    "role": "script and module",
+    "evidence_and_features": "Source and engine preflight. Reads historical sources including Worn.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/GateA/preflight.py"
+  },
+  {
+    "filename": "regress.py",
+    "sha256": "7ed07d108f7a267a1c1a32440a35c041bb286d0b0e8e3f99465dd3a6125a3b90",
+    "suite_ids": "ADAPT",
+    "classification": "baseline",
+    "role": "test",
+    "evidence_and_features": "Before/after controls include legacy engine, frozen reference subprocess and travel helpers.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/integration/regress.py"
+  },
+  {
+    "filename": "render.py",
+    "sha256": "083e4cb61ff01ee1e34e94a0fa5b69da19c30dfd9b5eaee16aae2ec30af846a4",
+    "suite_ids": "FOLLOW",
+    "classification": "historical",
+    "role": "renderer",
+    "evidence_and_features": "Render follow-up report and PNG with Matplotlib Agg.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-followup/render.py"
+  },
+  {
+    "filename": "render.py",
+    "sha256": "6b8c290b4a861753a775ccd4b8495d562604d4452642e6fbde7f2f30015163e6",
+    "suite_ids": "NAT",
+    "classification": "baseline",
+    "role": "renderer",
+    "evidence_and_features": "I5 HTML evidence.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/native/render.py"
+  },
+  {
+    "filename": "render.py",
+    "sha256": "922221d45c01f669c4df8166728471a9984124abc76f7cb56d479f569854c050",
+    "suite_ids": "REF",
+    "classification": "baseline",
+    "role": "renderer",
+    "evidence_and_features": "HTML from frozen ledger.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/U1/render.py"
+  },
+  {
+    "filename": "render_campaign.py",
+    "sha256": "a686bf0fb27009e93fe6f24aec6122c4e7c8a584b8f6ea21aba9f4d2dfb62006",
+    "suite_ids": "CAM",
+    "classification": "baseline",
+    "role": "renderer",
+    "evidence_and_features": "Render report and handoff from campaign outputs.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/84c0ba0a8788/exposure-audit/replay/render_campaign.py"
+  },
+  {
+    "filename": "replay.py",
+    "sha256": "7e3902a41cefb766a69188a31c72e5a567fa053514ec7b239fdcfda5b68a00d6",
+    "suite_ids": "CAM",
+    "classification": "baseline",
+    "role": "launcher",
+    "evidence_and_features": "Subprocess driver then render_campaign.py from package root.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/84c0ba0a8788/exposure-audit/replay/replay.py"
+  },
+  {
+    "filename": "roundtrip_worn_to_the_bone.py",
+    "sha256": "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461",
+    "suite_ids": "WORN",
+    "classification": "experiment",
+    "role": "script and module",
+    "evidence_and_features": "Worn to the Bone floor 7/14/21. Engine on argv[1] or sibling. Reused by combat route loaders.",
+    "scope": "saved and scratch",
+    "example": "Library:/roundtrip_worn_to_the_bone.py"
+  },
+  {
+    "filename": "rules.py",
+    "sha256": "8441f76a70bdc2631ed0f77503c090b10fb7891adcef756e94a21ec39e3d382e",
+    "suite_ids": "GATE",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "Independent December 15 Gate A reference.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/GateA/rules.py"
+  },
+  {
+    "filename": "run.py",
+    "sha256": "02835296a0061962735717158118a641d39fab02a736cdca4be73a5a3525e6aa",
+    "suite_ids": "GATE",
+    "classification": "historical",
+    "role": "script",
+    "evidence_and_features": "694 records, loads campaign engine alias and travel core. Preserve three blocked.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/GateA/run.py"
+  },
+  {
+    "filename": "run.py",
+    "sha256": "93aefa9800de112f9c2ea1824c7e4e6d32dcb414b7f949e9bb0e7016ebebeefe",
+    "suite_ids": "REF",
+    "classification": "baseline",
+    "role": "script",
+    "evidence_and_features": "Frozen A–E runner. Excludes X01–X07.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/U1/run.py"
+  },
+  {
+    "filename": "scenarios.py",
+    "sha256": "2f44ee4a4b69bba5484be9994d8474710e91165f70da631f1c0370647eb8a466",
+    "suite_ids": "ADAPT",
+    "classification": "baseline",
+    "role": "module",
+    "evidence_and_features": "I1–I7 script declarations.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/integration/scenarios.py"
+  },
+  {
+    "filename": "summarize_overlay.py",
+    "sha256": "800cef758aeab2ee5c07817c1f0bc697da69e68419a1c6f4c546bee794f0416c",
+    "suite_ids": "ENV",
+    "classification": "experiment",
+    "role": "script",
+    "evidence_and_features": "CSV analysis and paired bootstrap with NumPy.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/84c0ba0a8788/exposure-overlay/summarize_overlay.py"
+  },
+  {
+    "filename": "test_desk_replay.py",
+    "sha256": "89f79aeac9afd46654086c18c052bfce95d7c6b63b980a3d9de2760ab7d2d4a1",
+    "suite_ids": "DESK",
+    "classification": "experiment",
+    "role": "test",
+    "evidence_and_features": "Desk unittest suite.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/ASL-EXP-001-RECOVERY-AB-v0.1/test_desk_replay.py"
+  },
+  {
+    "filename": "travel_campaign.py",
+    "sha256": "c536646feefa6ab642fdc88b2f2ed34b3431f33cca7b3a549c250ad0471dd5dd",
+    "suite_ids": "CAM",
+    "classification": "baseline",
+    "role": "script and module",
+    "evidence_and_features": "G1–G3. Route and paired baseline checks via follow-up, stabilization and validation siblings.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/controlled/sims/travel_campaign.py"
+  },
+  {
+    "filename": "travel_fatigue_fixtures.py",
+    "sha256": "8a18a9b04b8449804aa0e2416c5d7d0aca5d7f4e4371fdeb50bacc10536b2584",
+    "suite_ids": "FAT",
+    "classification": "experiment",
+    "role": "script",
+    "evidence_and_features": "Initial scripted fatigue ladders, deprivation and recovery. Independent.",
+    "scope": "saved and scratch",
+    "example": "Library:/Asloria/travel_fatigue_fixtures.py"
+  },
+  {
+    "filename": "travel_followup.py",
+    "sha256": "2cdc9542647e9afd81e2576758f5a4575c45a491ece24cb9397eda3def4ff423",
+    "suite_ids": "CTL",
+    "classification": "candidate",
+    "role": "script and module",
+    "evidence_and_features": "Controlled loader changes expected engine digest only. Acceptance does not establish stochastic parity.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/controlled/sims/travel_followup.py"
+  },
+  {
+    "filename": "travel_followup.py",
+    "sha256": "dc639d5d8492cd55c677ec041af9cd46139aa21832cba69c23a6601fd930f0e8",
+    "suite_ids": "FOLLOW CAM",
+    "classification": "baseline",
+    "role": "script and module",
+    "evidence_and_features": "Dynamic pinned loader plus A–E follow-up. Requires matching Worn reference and sibling generation.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/integration/sims/travel_followup.py"
+  },
+  {
+    "filename": "travel_g1_g3_independent.py",
+    "sha256": "9a7f1385ba614aeaad0357643427de1d603c27acde3acda7fd9223e4192f2a5e",
+    "suite_ids": "PROXY",
+    "classification": "experiment",
+    "role": "archived script",
+    "evidence_and_features": "Independent travel-only G1–G3. No combat. ZIP member.",
+    "scope": "saved and scratch",
+    "example": "Library:/Asloria/Asloria_G1_G3_Independent_Travel_Only_Package.zip!/travel_g1_g3_independent.py"
+  },
+  {
+    "filename": "travel_v02.py",
+    "sha256": "8b5400888a95d31c2ddcefa40a3fca753053f9c75529786304160e18b55feb08",
+    "suite_ids": "CAM GATE CTL",
+    "classification": "baseline",
+    "role": "module",
+    "evidence_and_features": "Configurable floor thresholds and before-block route decision. Shared campaign travel core.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/GateA/sources/travel_v02.py"
+  },
+  {
+    "filename": "travel_v02.py",
+    "sha256": "b93f4d58ffaa68b758a07a8bd415e5ddb985a72495ba0cc6b78ffce6484c2858",
+    "suite_ids": "V02 STAB",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "Original accessible travel v0.2, resolve_leg and rest.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-v02/sims/travel_v02.py"
+  },
+  {
+    "filename": "travel_v02.py",
+    "sha256": "f50d8c81f016c4fa9c72e483e1673865f48f06b60ad50ea6cc494907d02fd89e",
+    "suite_ids": "FOLLOW",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "Carrier-aware march DC and active carrier guard.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-followup/sims/travel_v02.py"
+  },
+  {
+    "filename": "travel_v02_stabilization.py",
+    "sha256": "50008c1537bf98fce5f02c3f4e0cebe20d2ecd762256576b2fadd5315c51ad34",
+    "suite_ids": "FOLLOW",
+    "classification": "historical",
+    "role": "module with legacy CLI",
+    "evidence_and_features": "Aid, carrying, relief and audit options. Use follow-up driver.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-followup/sims/travel_v02_stabilization.py"
+  },
+  {
+    "filename": "travel_v02_stabilization.py",
+    "sha256": "9646e492fd7a1f75f9afaa2c8814226a54d74d09a5b52a3286db84e7225eb345",
+    "suite_ids": "STAB",
+    "classification": "historical",
+    "role": "script and module",
+    "evidence_and_features": "Retire vs rejoin. Dynamically binds Worn reference to supplied engine.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/c205d074bf40/expedition-travel-stabilization/sims/travel_v02_stabilization.py"
+  },
+  {
+    "filename": "travel_v02_stabilization.py",
+    "sha256": "a2dbfdad93f2c3a47836e4947c1640e3e72e9f8f3d3cb13ee832e7af8049a5ec",
+    "suite_ids": "CAM CTL",
+    "classification": "baseline",
+    "role": "module with legacy CLI",
+    "evidence_and_features": "Calendar and route support, thresholds and postfight stabilization. Use campaign loader.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/controlled/sims/travel_v02_stabilization.py"
+  },
+  {
+    "filename": "travel_v02_stabilization.py",
+    "sha256": "bf23afcfee15f2168b2117eefe8bab116d425d9b06112ffbb52049c4571065f4",
+    "suite_ids": "ENV",
+    "classification": "experiment",
+    "role": "module with legacy CLI",
+    "evidence_and_features": "Patched stabilization trial with exposure hooks. See exposure_hooks.patch.",
+    "scope": "scratch only",
+    "example": "/workspace/scratch/84c0ba0a8788/exposure-overlay/replay/sims/travel_v02_stabilization.py"
+  },
+  {
+    "filename": "travel_v02_validation.py",
+    "sha256": "54e5ce1e1164b67e61f20342568981fd20c0ef4b154c67e9e9a3ab3a6af80082",
+    "suite_ids": "V02",
+    "classification": "historical",
+    "role": "script and module",
+    "evidence_and_features": "Deterministic F cases and F7. Direct combat loader admits 7d22bcb0 or explicitly permitted 1ce0db17 only.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/controlled/sims/travel_v02_validation.py"
+  },
+  {
+    "filename": "u1_events.py",
+    "sha256": "da8782d1ac98c92948676125b79d89d94e29925de3c2c018d0aa72db528d86d4",
+    "suite_ids": "NAT",
+    "classification": "historical",
+    "role": "module",
+    "evidence_and_features": "Original binding of ordered slots to evacuation session.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/native/driver/u1_events.py"
+  },
+  {
+    "filename": "u1_events.py",
+    "sha256": "ea5bd1ec300d8a5fd7e749938b709e749b4c35731926df97a137938ba25952dc",
+    "suite_ids": "CTL",
+    "classification": "candidate",
+    "role": "module",
+    "evidence_and_features": "Controlled binding. Explicit foe targeting and displacement guards.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/controlled/sims/u1_events.py"
+  },
+  {
+    "filename": "validate.py",
+    "sha256": "9eac316119dd2b2d333f07ec51a4283350471db7a0feca625aa2694c6c9d4748",
+    "suite_ids": "ADAPT",
+    "classification": "baseline",
+    "role": "test",
+    "evidence_and_features": "Integration ledger and reference comparison from saved expectations.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/integration/validate.py"
+  },
+  {
+    "filename": "verify.py",
+    "sha256": "8841f6eed98f1bd1573f8dc90b6cfbc9424dc4f768185cd093354417f40c5733",
+    "suite_ids": "CTL",
+    "classification": "candidate",
+    "role": "test",
+    "evidence_and_features": "Temporary reconstruction with patch and accepted.zip. Imports controlled siblings and historical tests. No deployment.",
+    "scope": "saved and scratch",
+    "example": "/workspace/scratch/0f237bc3a819/controlled/verify.py"
+  },
+  {
+    "filename": "wire_fights.py",
+    "sha256": "b0b2857760037e3b3fe42434b29663d2b0dca0bf823b827d740f4771fa8d8bf5",
+    "suite_ids": "HP",
+    "classification": "historical",
+    "role": "authoring only",
+    "evidence_and_features": "One-off source writer for calibration-review. Do not launch or apply to finished engine.",
+    "scope": "scratch only",
+    "example": "/workspace/scratch/c205d074bf40/calibration-review/wire_fights.py"
+  }
+]

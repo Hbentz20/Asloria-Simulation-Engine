@@ -1,0 +1,24 @@
+Hmm...  Looks like a unified diff to me...
+The text leading up to this was:
+--------------------------
+|--- calibration_engine.py
+|+++ calibration_engine.py
+--------------------------
+patching file rebuilt.py (read from calibration_engine.py)
+Hunk #1 succeeded at 1.
+Hunk #2 succeeded at 440.
+Hunk #3 succeeded at 460.
+Hunk #4 succeeded at 474.
+Hunk #5 succeeded at 634.
+Hunk #6 succeeded at 722.
+Hunk #7 succeeded at 754.
+Hunk #8 succeeded at 961.
+Hunk #9 succeeded at 1003.
+Hunk #10 succeeded at 1084.
+Hunk #11 succeeded at 1152.
+Hunk #12 succeeded at 1166.
+Hunk #13 succeeded at 1236.
+Hunk #14 succeeded at 1303.
+Hunk #15 succeeded at 1328.
+Hunk #16 succeeded at 1421.
+done

@@ -1,0 +1,133 @@
+{
+  "baseline": {
+    "checkpoints": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 156
+    },
+    "excluded": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05",
+      "X06",
+      "X07"
+    ],
+    "groups": {
+      "I1": {
+        "events": 9,
+        "paths": 1,
+        "status": "PASS"
+      },
+      "I2": {
+        "events": 16,
+        "paths": 3,
+        "status": "PASS"
+      },
+      "I3": {
+        "events": 27,
+        "paths": 4,
+        "status": "PASS"
+      },
+      "I4": {
+        "events": 14,
+        "paths": 3,
+        "status": "PASS"
+      },
+      "I5": {
+        "events": 29,
+        "paths": 3,
+        "status": "PASS"
+      },
+      "I6": {
+        "events": 25,
+        "paths": 6,
+        "status": "PASS"
+      },
+      "I7": {
+        "events": 36,
+        "paths": 7,
+        "status": "PASS"
+      }
+    },
+    "identical": true,
+    "paths": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 27
+    },
+    "reference_branches": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 120
+    },
+    "reference_events": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 269
+    },
+    "reference_fixtures": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 55
+    },
+    "regressions": 30,
+    "scenarios": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 7
+    }
+  },
+  "boundaries": 9,
+  "control_count": 30,
+  "decision": "PASS",
+  "disabled_controls": 8,
+  "ebb": [
+    1,
+    0,
+    1
+  ],
+  "identical_outputs": {
+    "after.json": {
+      "after": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c",
+      "before": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c"
+    },
+    "integration_ledger.json": {
+      "after": "1ca6008cafb63997b24c2fb693b0ed11095310b987eaa94992562963e67da95a",
+      "before": "1ca6008cafb63997b24c2fb693b0ed11095310b987eaa94992562963e67da95a"
+    },
+    "reference_comparison.json": {
+      "after": "72e25a3557e8e3a7da51c6334d224cbe159e90037a4544433fb612d60e5a4d45",
+      "before": "72e25a3557e8e3a7da51c6334d224cbe159e90037a4544433fb612d60e5a4d45"
+    },
+    "summary.json": {
+      "after": "a063bcf88dc122ad2e83a59761e223f29bbe303f30ab6ec12a2c581287d04962",
+      "before": "a063bcf88dc122ad2e83a59761e223f29bbe303f30ab6ec12a2c581287d04962"
+    }
+  },
+  "interface": "ea5bd1ec300d8a5fd7e749938b709e749b4c35731926df97a137938ba25952dc",
+  "native_engine": "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051",
+  "original_engine": "c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6",
+  "paths": 3,
+  "patient_ends": [
+    1,
+    1,
+    1
+  ],
+  "random_state_preserved": true,
+  "resets": 0,
+  "scope": "Opt-in native positional acceptance only",
+  "travel_confirmation": [
+    "leg distance and phase order",
+    "no duplicate saves",
+    "Worn before next block",
+    "collapse stops march",
+    "no future roll in policy",
+    "added-day encounters and supplies",
+    "floor and rest gates",
+    "rejoin pools and wound carryover",
+    "healing limited to legitimate rests",
+    "insufficient carriers"
+  ]
+}

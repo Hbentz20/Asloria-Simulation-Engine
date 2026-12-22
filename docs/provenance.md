@@ -1,0 +1,6 @@
+# Evidence chain
+The December 19 Stage 1A asset map is the member-level reference. sources.json records each input's saved identity, measured SHA-256 and original ZIP paths. The locally measured inventory digests identify the copies used, without independent signatures. The 61 code rows reconcile by name, byte length and SHA-256 with all Python assets. The 25 test records match the JSON suites exactly. Stage 1B supplies project history and limitations. Claude's project-only hashes remain unverified where its inventory says so.
+
+Migration.csv maps each destination. New review files have no historical digest. fixtures/checks.json extracts only the checks array of campaign-results.json. hashes.sha256 covers all files except itself. The detached migration copy outside the ZIP additionally hashes the two internal manifest files to avoid circular hashes. Original ZIP member paths are case-sensitive. Git text conversion is disabled for byte preservation.
+
+Only original campaign inputs, compact expectations and replay code are imported alongside controlled U1. Retain the original ZIPs externally. The 14-arm dump and original brief, reports and handoffs remain accessible by member digest. Authority references in baselines.json refer to the December 18 U1 review only. No live Bible revision was queried.

@@ -1,0 +1,4 @@
+# Engine lineage
+The attached October engine (6868c00c) is the older additive model. The reviewed HP generation (1ce0db17) supports revised and legacy modes. December 7 Shove experiments used 7d22bcb0. The later medical-policy generation c3e39f92 is stored as exact bytes in the campaign, regardless of Claude's base-plus-patch storage. No patches were stacked to infer a baseline.
+
+The native replay 0fdce4b8 contains positional driver 7c284a20 and binding da8782d1. The controlled archive 9a93a420 embeds that replay byte for byte. Its ENGINE.sha256 file hashes to fb4dcf9f and pins nine modules. The controlled binding is ea5bd1ec, the session da081d0b and the loader 2cdc9542. The historical loader is dc639d5d. These are separate component and package identities. The controlled verifier reconstructs its tree from the frozen base with positional.patch followed by session.patch. review-delta.diff is descriptive only.

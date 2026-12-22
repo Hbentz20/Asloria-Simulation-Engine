@@ -1,0 +1,453 @@
+[
+  {
+    "actual": "X01",
+    "expected": "X01",
+    "id": "X01",
+    "message": "X01",
+    "scope": "Unsupported request",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "after_flags": [
+      false,
+      0
+    ],
+    "before_flags": [
+      false,
+      0
+    ],
+    "expected": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "id": "CLEAN-EX",
+    "next_call": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "scope": "Context, movement flags, no lift or spend, next ordinary call",
+    "status": "PASS"
+  },
+  {
+    "actual": "X02",
+    "expected": "X02",
+    "id": "X02",
+    "message": "X02",
+    "scope": "Unsupported request",
+    "status": "PASS"
+  },
+  {
+    "actual": "X03",
+    "expected": "X03",
+    "id": "X03",
+    "message": "X03: supply a target for a screened patient",
+    "scope": "Unsupported request",
+    "status": "PASS"
+  },
+  {
+    "actual": "X04",
+    "expected": "X04",
+    "id": "X04",
+    "message": "X04: supply size and eligibility",
+    "scope": "Unsupported request",
+    "status": "PASS"
+  },
+  {
+    "actual": "X05",
+    "expected": "X05",
+    "id": "X05",
+    "message": "X05",
+    "scope": "Unsupported request",
+    "status": "PASS"
+  },
+  {
+    "actual": "X06",
+    "expected": "X06",
+    "id": "X06",
+    "message": "X06: forced movement",
+    "scope": "Unsupported request",
+    "status": "PASS"
+  },
+  {
+    "actual": "X07",
+    "expected": "X07",
+    "id": "X07",
+    "message": "X07",
+    "scope": "Unsupported request",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      true,
+      [
+        2,
+        6
+      ],
+      true,
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        6
+      ],
+      0
+    ],
+    "expected": [
+      true,
+      [
+        2,
+        6
+      ],
+      true,
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        6
+      ],
+      0
+    ],
+    "id": "BL-T",
+    "scope": "Trained First Aid 61 then 60 vs 60. Next patient end.",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      false,
+      true,
+      [
+        3,
+        3,
+        0
+      ],
+      6,
+      "none"
+    ],
+    "expected": [
+      false,
+      true,
+      [
+        3,
+        3,
+        0
+      ],
+      6,
+      "none"
+    ],
+    "id": "BL-R",
+    "scope": "Unqualified then completed qualifying Brief Rest",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      true,
+      true,
+      true
+    ],
+    "expected": [
+      true,
+      true,
+      true
+    ],
+    "id": "CLEAN-OK",
+    "scope": "Normal completion and context restoration",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      [
+        1,
+        6,
+        0,
+        1
+      ],
+      [
+        1,
+        5,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        6,
+        0,
+        1
+      ],
+      [
+        1,
+        5,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        0,
+        0
+      ]
+    ],
+    "id": "BL-B",
+    "scope": "Existing walker H2, H1, H3. [condition, HP, Ebb rolls, bandages]",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      [
+        0,
+        "bleeding",
+        3,
+        false,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      [
+        1,
+        "bleeding",
+        0,
+        false,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      false
+    ],
+    "expected": [
+      [
+        0,
+        "bleeding",
+        3,
+        false,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      [
+        1,
+        "bleeding",
+        0,
+        false,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      false
+    ],
+    "id": "EB-R",
+    "scope": "Bleeding survival cost, rough night with 5 hours sleep",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      [
+        0,
+        "bleeding",
+        3,
+        false,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      [
+        1,
+        null,
+        0,
+        true,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      true
+    ],
+    "expected": [
+      [
+        0,
+        "bleeding",
+        3,
+        false,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      [
+        1,
+        null,
+        0,
+        true,
+        {
+          "weapon_arm": 1
+        },
+        0
+      ],
+      true
+    ],
+    "id": "EB-Q",
+    "scope": "Bleeding survival cost, qualifying night with 6 hours sleep",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      [
+        0,
+        "grazed",
+        2,
+        false,
+        {
+          "torso": 1
+        },
+        0
+      ],
+      [
+        3,
+        null,
+        0,
+        true,
+        {
+          "torso": 1
+        },
+        0
+      ],
+      true
+    ],
+    "expected": [
+      [
+        0,
+        "grazed",
+        2,
+        false,
+        {
+          "torso": 1
+        },
+        0
+      ],
+      [
+        3,
+        null,
+        0,
+        true,
+        {
+          "torso": 1
+        },
+        0
+      ],
+      true
+    ],
+    "id": "EB-G",
+    "scope": "Grazed control, same qualifying night",
+    "status": "PASS"
+  }
+]

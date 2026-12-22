@@ -1,0 +1,121 @@
+--- a/sims/evacuation.py
++++ b/sims/evacuation.py
+@@ -128,6 +128,7 @@
+         if self.support and not(self.awake and self.walk):self.release(self.holders[0])
+     def take(self,i,method):
+         u=self.turns[i]
++        if (self.size is None and method=='haul') or u.able is None:raise Unsupported('X04: supply size and eligibility')
+         if i=='P' or self.phase!='encounter' or not self.able(i) or not u.reach:return False
+         if i not in self.holders and self.hands(i)<1:return False
+         if method in ('help','join') and self.f[i].sprinted:raise Unsupported('Sprint before a switch to a restricted method')
+@@ -148,6 +149,8 @@
+             self.support=method=='help'
+         return True
+     def advance(self,i,feet,terrain=''):
++        if terrain in ('forced','push','pull','shove'):
++            raise Unsupported('X06: forced movement')
+         if i=='P' and self.holders:return False
+         if self.phase!='encounter' or feet<=0 or feet>self.left(i) or self.turns[i].incap:return False
+         carriers=[i]
+@@ -240,16 +243,25 @@
+             if self.p.down:self.fall(d)
+         d.finish()
+         self.health_sync()
++    def complete_brief_rest(self, *, qualified):
++        """Host reports a completed, eligible Brief Rest. This event only binds Bleeding."""
++        if qualified is not True or self.phase=='encounter' or self.ebb in LEVELS:
++            return False
++        self.p.bleed=0
++        return True
++
+     def care(self,i,op,*rolls):
+         u=self.turns[i]
+         a=self.f[i]
+         if i in self.holders or not u.reach or not u.major or a.down or u.incap:return False
+         if op in ('injury','hp'):return False # Rest procedures never enter the combat action adapter.
+-        if self.ebb not in LEVELS[:4] and not(op=='bind' and self.p.bleed):return False
++        dying=self.ebb in LEVELS[:4]
++        if self.ebb=='dead' or (not dying and not self.p.bleed):return False
++        if op=='bind' and not self.p.bleed:return False
+         dice=Tape(*rolls)
+         if op=='tend':
+             if not u.trained:return False
+-            u.knows=True
++            if dying:u.knows=True
+             self.skillrolls+=1
+             n=dice.die(100)
+             success=n==1 or (n<100 and n<=u.target)
+@@ -259,8 +271,9 @@
+             success=True
+         u.major=0
+         if success:
+-            if op=='bind':self.p.bleed=0
+-            else:self.stabilize(dice)
++            # The condition is distinct from the severity and the pending nightly cost.
++            self.p.bleed=0
++            if dying and op!='bind':self.stabilize(dice)
+         dice.finish()
+         return True
+ 
+@@ -269,6 +282,11 @@
+         Positive-HP hits use the real attack code and HP pipeline on the target.
+         No monkeypatches. Scoped function globals inject the dice, not the result.
+         """
++        if target not in self.f:raise Unsupported('X03: explicit target required')
++        if not isinstance(responder,str) or (responder and responder not in self.f):
++            raise Unsupported('X02: select a single responder')
++        if method and method not in ('dodge','block','parry'):
++            raise Unsupported('X02: no combined Ward calculation')
+         patient=target=='P'
+         victim=self.f[target]
+         screen=self.holders if patient and self.holders else [target]
+@@ -334,6 +352,11 @@
+         gear=self.gear[i]
+         if self.phase=='travel':raise Unsupported('End of one-leg adapter')
+         if op=='hit':return self.strike('P' if i=='F' else i,*args)
++        if op in ('overpower','break_hostile_grab'):raise Unsupported('X07')
++        if op in ('forced_move','displace'):raise Unsupported('X06')
++        if op in ('transfer_patient_gear','infer_capacity'):raise Unsupported('X04')
++        if op=='choose_target':raise Unsupported('X03')
++        if op=='combined_ward':raise Unsupported('X02')
+         if op=='next_round':
+             self.begin_round(['R','B'] if args[0]=='B' else ['B','R'])
+         elif op=='start':
+--- a/sims/u1_events.py
++++ b/sims/u1_events.py
+@@ -73,7 +73,14 @@
+         key = self._by_fighter[actor]
+         if actor.down or self.ended:
+             raise RuntimeError('No regular turn')
+-        return self._actions(key)
++        if self._actions(key):
++            return True
++        x = self.session
++        if x.holders and key == 'F':
++            raise Unsupported('X03: supply a target for a screened patient')
++        # Native actions may continue, but cannot silently separate a held pair.
++        self._positions = {k:x.f[k].pos for k in [*x.holders,'P']} if x.holders else {}
++        return False
+ 
+     def encounter_boundary(self, stats):
+         if not self.ended and self.declare(self.number, self.last):
+@@ -93,6 +100,8 @@
+         self.seen.add(slot)
+         self.last = key
+         if route=='native':
++            if any(x.f[k].pos != pos for k,pos in self._positions.items()):
++                raise Unsupported('X06: unaccounted native displacement during evacuation')
+             # The driver already resolved ordinary damage and active Bleeding.
+             # Detect a new fall once, before deciding whether this patient slot is due.
+             if x.p.down and x.ebb=='none':
+--- a/sims/travel_followup.py
++++ b/sims/travel_followup.py
+@@ -12,7 +12,7 @@
+ import travel_v02_stabilization as S
+ import travel_v02_validation as V
+ 
+-ENGINE_SHA = "c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6"
++ENGINE_SHA = "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051"
+ SOURCE_SHA = "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461"
+ ROOT = Path(__file__).resolve().parent
+ ARMS = {"free": (False, False), "medical_cost": (True, False),

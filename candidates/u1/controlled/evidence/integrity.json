@@ -1,0 +1,49 @@
+{
+  "all_focused": 15,
+  "archived_native_sha256": "0d7e2d3a46e1c0f4883bbc46c1ab79c248bb768d5eaf704b9a02e8b47a996d05",
+  "changed": [
+    "calibration_engine.py",
+    "evacuation.py",
+    "travel_followup.py",
+    "u1_events.py"
+  ],
+  "installed": {
+    "calibration_engine.py": "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051",
+    "evacuation.py": "da081d0b1f76d13e23c87e4124b6666a07546b63011901442bdc1cafd44b56ae",
+    "roundtrip_worn_to_the_bone.py": "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461",
+    "travel_campaign.py": "c536646feefa6ab642fdc88b2f2ed34b3431f33cca7b3a549c250ad0471dd5dd",
+    "travel_followup.py": "2cdc9542647e9afd81e2576758f5a4575c45a491ece24cb9397eda3def4ff423",
+    "travel_v02.py": "8b5400888a95d31c2ddcefa40a3fca753053f9c75529786304160e18b55feb08",
+    "travel_v02_stabilization.py": "a2dbfdad93f2c3a47836e4947c1640e3e72e9f8f3d3cb13ee832e7af8049a5ec",
+    "travel_v02_validation.py": "54e5ce1e1164b67e61f20342568981fd20c0ef4b154c67e9e9a3ab3a6af80082",
+    "u1_events.py": "ea5bd1ec300d8a5fd7e749938b709e749b4c35731926df97a137938ba25952dc"
+  },
+  "loader_pin": "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051",
+  "native_sha256": "0d7e2d3a46e1c0f4883bbc46c1ab79c248bb768d5eaf704b9a02e8b47a996d05",
+  "patch_exact": true,
+  "pins": {
+    "accepted_binding": "da8782d1ac98c92948676125b79d89d94e29925de3c2c018d0aa72db528d86d4",
+    "accepted_driver": "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051",
+    "accepted_session": "54f37f34a414354beb49b962cb7af61933176dfb36ea98f34d4cfdb1cd92dbb6",
+    "base": "c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6"
+  },
+  "random_state_unchanged": true,
+  "reference_comparison": {
+    "after.json": {
+      "after": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c",
+      "before": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c"
+    },
+    "integration_ledger.json": {
+      "after": "1ca6008cafb63997b24c2fb693b0ed11095310b987eaa94992562963e67da95a",
+      "before": "1ca6008cafb63997b24c2fb693b0ed11095310b987eaa94992562963e67da95a"
+    },
+    "reference_comparison.json": {
+      "after": "72e25a3557e8e3a7da51c6334d224cbe159e90037a4544433fb612d60e5a4d45",
+      "before": "72e25a3557e8e3a7da51c6334d224cbe159e90037a4544433fb612d60e5a4d45"
+    },
+    "summary.json": {
+      "after": "a063bcf88dc122ad2e83a59761e223f29bbe303f30ab6ec12a2c581287d04962",
+      "before": "a063bcf88dc122ad2e83a59761e223f29bbe303f30ab6ec12a2c581287d04962"
+    }
+  }
+}

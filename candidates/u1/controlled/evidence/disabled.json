@@ -1,0 +1,1394 @@
+[
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 0,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "omitted",
+    "order": [
+      17,
+      4
+    ],
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 0,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "events=None",
+    "order": [
+      17,
+      4
+    ],
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 200,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "omitted",
+    "order": [
+      17,
+      4
+    ],
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 200,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "events=None",
+    "order": [
+      17,
+      4
+    ],
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 0,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "omitted",
+    "order": [
+      4,
+      17
+    ],
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 0,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 0,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": true,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 8,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 0,
+          "react": false,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "stats": {
+        "att": 2,
+        "att_Left": 1,
+        "att_Right": 1,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 2,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "events=None",
+    "order": [
+      4,
+      17
+    ],
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 200,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "omitted",
+    "order": [
+      4,
+      17
+    ],
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "distance": 200,
+    "expected": {
+      "actors": [
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Left",
+          "pos": 60,
+          "react": true,
+          "ward": true
+        },
+        {
+          "acted": true,
+          "attacked": false,
+          "band": 1,
+          "bleed": 0,
+          "down": false,
+          "focus": 5,
+          "g": 10,
+          "grit": 0,
+          "hp": 10,
+          "name": "Right",
+          "pos": 140,
+          "react": true,
+          "ward": true
+        }
+      ],
+      "draws": [
+        [
+          20,
+          4
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          "tie",
+          0.5
+        ],
+        [
+          "choice",
+          "ward"
+        ],
+        [
+          "choice",
+          "ward"
+        ]
+      ],
+      "stats": {
+        "att": 0,
+        "bandaged": 0,
+        "bleed_hp": 0,
+        "brk": null,
+        "exp_hp": 0,
+        "hit": 0,
+        "oc": 0,
+        "pc": 0,
+        "rnd": 1,
+        "sprint": 2,
+        "timeout": true
+      },
+      "win": false
+    },
+    "keyword": "events=None",
+    "order": [
+      4,
+      17
+    ],
+    "status": "PASS"
+  }
+]

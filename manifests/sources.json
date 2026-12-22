@@ -1,0 +1,348 @@
+{
+  "inventory_inputs": {
+    "Asloria_Stage1A_Inventory_Report.md": {
+      "library_id": "libfile_6bd9326803c08191b7197a3dfd02c10f",
+      "sha256": "ebef1338cebd5284070f5cb0495c04cecbedd49e1dadb45f908c592e894554d8"
+    },
+    "Asloria_Stage1A_Assets.json": {
+      "library_id": "libfile_3a8f3095ec8c819197174d0dfd1fe7c1",
+      "sha256": "9c2c0dd3694e8be53c3fa09e82223b843bc1bab81bc4e2c835ec22c34417439a"
+    },
+    "Asloria_Stage1A_Code.csv": {
+      "library_id": "libfile_6db238ae713c8191ae233b709936b7d9",
+      "sha256": "633d3c265b798e985bfb57ed96cb6e5c74200e43bedaa43f4fec688a654c0c3d"
+    },
+    "Asloria_Stage1A_Test_Catalog.csv": {
+      "library_id": "libfile_142fb526ead88191a738f7c34b5929f1",
+      "sha256": "23a0289f57a2fdcd4b85bb1a83d092e0185d7e5997739302a7b7f6e4a4e21af9"
+    },
+    "claude_sim_asset_inventory_2026-12-19.csv": {
+      "library_id": "libfile_9951342506788191a5c5da7dee8b3faf",
+      "sha256": "b8bd7fb20e78382b5377dbc1ca61b7fd6561e9be0f531a2ed110e51121469252"
+    },
+    "claude_sim_inventory_report_2026-12-19.md": {
+      "library_id": "libfile_0d0cc6a55b548191804e42578f3c0798",
+      "sha256": "871a0e473ec36d3c35cfff8ef2922373b9a606f520d691cec762f68967ae5233"
+    },
+    "Asloria_U1_Native_Driver_Replay_2026-12-18.zip": {
+      "library_id": "libfile_0d2273f9b458819181091a4beda1ea42",
+      "sha256": "0fdce4b8500992b052096c2a21da05f3472c82344e1ea7a3da5887f50d996ba6"
+    },
+    "Asloria-Expedition-Travel-Campaign-Replay.zip": {
+      "library_id": "libfile_0781a8ee3c308191a2eec1d6eed5ab97",
+      "sha256": "00d6aa41e2cf0973e764fc5aee543dec3f36b7141824ac67b14130e7b856b98f"
+    },
+    "Asloria_U1_Controlled_Integration_2026-12-18.zip": {
+      "library_id": "libfile_ccc29b405bf08191b0f75c43a8821c31",
+      "sha256": "9a93a4209e3b462ddb428087b6fc1deb725629443dcb53cc5e23e780f11d8260"
+    }
+  },
+  "packages": {
+    "Asloria-Expedition-Travel-Campaign-Replay.zip": {
+      "sha256": "00d6aa41e2cf0973e764fc5aee543dec3f36b7141824ac67b14130e7b856b98f",
+      "members": {
+        "Astra_prompt_Expedition_Travel_v0.2_final_validation.md": "4fe81895b7354754d35e8ff0cc8d4cddd3711c2713cf77dd24b5cd248f5d7a00",
+        "Claude-Handoff-Expedition-Travel-Campaign.md": "1b1d6698a2a7a1b3fb7876c18ef7f5f99be7eaffc59896d877841bc6b1527d5d",
+        "Expedition-Travel-Campaign-Validation.md": "df4a524087e55fa3e0b5ece03c20dd4e0bcb74d44227b014ac24236c29d8045b",
+        "expedition_travel_v0_1_review_2026-12-08.md": "2c4a100382455b2daa01828dfd3db3813e30ae7bbb838153d42ca48235e80394",
+        "handoff_gpt_travel_v0_2_2026-12-08.md": "6dafc1965544e8a616e290d7d13bc84ccf68c9a58881c6c100809a9dd3e9e14e",
+        "handoff_gpt_travel_v0_3_review_2026-12-08.md": "99b325353fcec567f58fb4b10cc387a179b31107541d9d48eb4715afea421d77",
+        "baseline-regression.json": "4121bb9ed5517138787ab8a44202a5e39a61a2a399f75ccc950b3735c741a75f",
+        "campaign-results.json": "647dc53d020f0795d2b3ac243d0bbaa36fbe526966b8eb6edba141f0dbbd80f4",
+        "campaign-settings.json": "58604f4f3f4ba6cb2b8dab84dc12a12b3787efa4c6ab826ed69e5c7f09c47685",
+        "render_campaign.py": "a686bf0fb27009e93fe6f24aec6122c4e7c8a584b8f6ea21aba9f4d2dfb62006",
+        "replay.py": "7e3902a41cefb766a69188a31c72e5a567fa053514ec7b239fdcfda5b68a00d6",
+        "sims/calibration_engine.py": "c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6",
+        "sims/roundtrip_worn_to_the_bone.py": "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461",
+        "sims/travel_campaign.py": "c536646feefa6ab642fdc88b2f2ed34b3431f33cca7b3a549c250ad0471dd5dd",
+        "sims/travel_followup.py": "dc639d5d8492cd55c677ec041af9cd46139aa21832cba69c23a6601fd930f0e8",
+        "sims/travel_v02.py": "8b5400888a95d31c2ddcefa40a3fca753053f9c75529786304160e18b55feb08",
+        "sims/travel_v02_stabilization.py": "a2dbfdad93f2c3a47836e4947c1640e3e72e9f8f3d3cb13ee832e7af8049a5ec",
+        "sims/travel_v02_validation.py": "54e5ce1e1164b67e61f20342568981fd20c0ef4b154c67e9e9a3ab3a6af80082"
+      }
+    },
+    "Asloria_U1_Controlled_Integration_2026-12-18.zip": {
+      "sha256": "9a93a4209e3b462ddb428087b6fc1deb725629443dcb53cc5e23e780f11d8260",
+      "members": {
+        "controlled/ENGINE.sha256": "fb4dcf9f61c1d6b20b2cbf98bd2a6d31842c289daae280962818aa63404ceae7",
+        "controlled/INPUTS.sha256": "474159e0f43847f2d6f72c9881e7972cf664124d762896c0b0b371e4c065aa67",
+        "controlled/Integration.md": "3800cd7ff1ac4d99431b1bf5f00ce36cc04216c11ddc00beb4b1b458fba04345",
+        "controlled/OUTPUTS.sha256": "73d4c9dd482ea33edb72b03a77b2406e4ba597c2ea3211ead6ea1cdd1ac61863",
+        "controlled/README.md": "b307de20cb45706a3dbb824afaf013e12aa0b17d6dea0a88426950854abfcbb9",
+        "controlled/Verification.md": "fb629a27cbee00c3ace4eace78c425a5e877dfc1a5eafb88c045f16e8aa15fa2",
+        "controlled/accepted.zip": "0fdce4b8500992b052096c2a21da05f3472c82344e1ea7a3da5887f50d996ba6",
+        "controlled/evidence/acceptance.json": "0d7e2d3a46e1c0f4883bbc46c1ab79c248bb768d5eaf704b9a02e8b47a996d05",
+        "controlled/evidence/disabled.json": "bfc9f63c8479dfd953615c53179e2ad6902e242d021666724f7651a75f2bd069",
+        "controlled/evidence/focused.json": "de2b23aa5b5f201e4bd9bf9f343cba725f6dcb1c5e226c7903db8368f1d85733",
+        "controlled/evidence/integrity.json": "d62b1ed0ce8b0b5aee9457278c1b5f91fc7af33d2fead8c5209976483f09a3db",
+        "controlled/evidence/post_controls.json": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c",
+        "controlled/evidence/summary.json": "6ae702daf78bc61732a0e84f701f81f154e12dbdb0ab76a3a6b92fe852402363",
+        "controlled/patches/positional.patch": "21a654bb228371578aff4c67e91bb4db95b419309ffe1f3d590069057a0bae52",
+        "controlled/patches/review-delta.diff": "4216c6fb7ddbcf0b54262ba6153b8113935019f53059e6370ca31d8d97a0dcaf",
+        "controlled/patches/session.patch": "cbf55a22b74586b3bf13ff36904ad4c529c18fa376cf6b4135fcf3005b064ee8",
+        "controlled/sims/calibration_engine.py": "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051",
+        "controlled/sims/evacuation.py": "da081d0b1f76d13e23c87e4124b6666a07546b63011901442bdc1cafd44b56ae",
+        "controlled/sims/roundtrip_worn_to_the_bone.py": "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461",
+        "controlled/sims/travel_campaign.py": "c536646feefa6ab642fdc88b2f2ed34b3431f33cca7b3a549c250ad0471dd5dd",
+        "controlled/sims/travel_followup.py": "2cdc9542647e9afd81e2576758f5a4575c45a491ece24cb9397eda3def4ff423",
+        "controlled/sims/travel_v02.py": "8b5400888a95d31c2ddcefa40a3fca753053f9c75529786304160e18b55feb08",
+        "controlled/sims/travel_v02_stabilization.py": "a2dbfdad93f2c3a47836e4947c1640e3e72e9f8f3d3cb13ee832e7af8049a5ec",
+        "controlled/sims/travel_v02_validation.py": "54e5ce1e1164b67e61f20342568981fd20c0ef4b154c67e9e9a3ab3a6af80082",
+        "controlled/sims/u1_events.py": "ea5bd1ec300d8a5fd7e749938b709e749b4c35731926df97a137938ba25952dc",
+        "controlled/verify.py": "8841f6eed98f1bd1573f8dc90b6cfbc9424dc4f768185cd093354417f40c5733"
+      }
+    },
+    "Asloria_U1_Native_Driver_Replay_2026-12-18.zip": {
+      "sha256": "0fdce4b8500992b052096c2a21da05f3472c82344e1ea7a3da5887f50d996ba6",
+      "members": {
+        "native/INPUTS.sha256": "5949ee9b41f41f41f689fad42f9bb3069f098fa1fed6ea0ed0a3d5b7133da317",
+        "native/OUTPUTS.sha256": "16a2821a6657a99fa1ab2d8f9871d601dd2e8745144cf0b8ae074b3e66e97e47",
+        "native/README.md": "934732d5a87dbb168fc1d073bac658fd6385c807f6d05b8f35a5592df020180e",
+        "native/Review.md": "0efd40659469f0eff8eb9ba96afc176346100b2668ca42ecfd8d08c3ea83b0b1",
+        "native/accept.py": "752a6fe6b5660ab84cdb64a0f236ee2442f841ae5fc265c33d99c81f13e288f2",
+        "native/check.py": "5a448ee864a358f8b431ae95ebf6158098078056519bc5f0cacd3e9a5608a736",
+        "native/driver/calibration_engine.py": "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051",
+        "native/driver/positional.patch": "21a654bb228371578aff4c67e91bb4db95b419309ffe1f3d590069057a0bae52",
+        "native/driver/u1_events.py": "da8782d1ac98c92948676125b79d89d94e29925de3c2c018d0aa72db528d86d4",
+        "native/evidence/I5.html": "0dac934b28765f4e5f1b2180a0aa5252b01f0285a4c06ef921e64a4a3d275f41",
+        "native/evidence/acceptance.json": "0d7e2d3a46e1c0f4883bbc46c1ab79c248bb768d5eaf704b9a02e8b47a996d05",
+        "native/evidence/disabled.json": "bfc9f63c8479dfd953615c53179e2ad6902e242d021666724f7651a75f2bd069",
+        "native/evidence/post_controls.json": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c",
+        "native/evidence/summary.json": "81f4d376cc414e83aee466e2d8ff9a2d5a40c677f7bd5061bb37db1dcab27e80",
+        "native/frozen/A_implementation.md": "61714fae7166ded4c900a147689559b3c5ca10d64290a06513ca37e24a5111f4",
+        "native/frozen/B_validation.md": "3835abbfd20cb4b06de76e44186dba53be80d3f012984756959bbabeb4ddc2ee",
+        "native/frozen/C_regressions.md": "9a9579fc154e7363a047357f830384f41ff00112eff51b59c395c2fdd660e97f",
+        "native/frozen/D_readiness.md": "682d56074704934ee41938406638b4a3900f34d832f4a91aabbddfe0ad79c1cc",
+        "native/frozen/README.md": "3782bc44fa9623f3d378236bb2e87bf0188442a4ce1a10d5344a14008af50395",
+        "native/frozen/adapter.sha256": "a5b403b28dd98bafc82265ba6a77ada786f89fc659c222fc636ec4dd52d97138",
+        "native/frozen/baseline.sha256": "d9385f9f8f249148344c67afd9860472929df8ea8cee7fbaffb2c0a242f742a1",
+        "native/frozen/evacuation.py": "54f37f34a414354beb49b962cb7af61933176dfb36ea98f34d4cfdb1cd92dbb6",
+        "native/frozen/fixtures.py": "9c5a6bd845186831e4d9407f392a93dcca6a4e9cecb16764248ad4e46fad1501",
+        "native/frozen/ledger.py": "5c1b1d8ef5f2db9aff2f7f18066135d1fde88b7e97e1453e72967387326a08e2",
+        "native/frozen/reference/INPUTS.sha256": "94b8345596a3ba21b30df8499dc969d8f958242af8f961fa51fd0dd97d0d179a",
+        "native/frozen/reference/OUTPUTS.sha256": "162f61ed94df1ac4d6274999866af4f42fbf1483056954eeaecb7a225b1f61c9",
+        "native/frozen/reference/cases.py": "621eeca7edd349b12700799d39ee4235c554eaafbe39554a9d7b784622a55c89",
+        "native/frozen/reference/citations.json": "d878bb53ca6dc26e8b6b4c4873b51f7a9d59a29e647669c3c986956dd7ddac36",
+        "native/frozen/reference/ledger.json": "1e3c0695ca5dbf4195cacc5633f7010b4c2f045bd123604f22e950bf39ec63a2",
+        "native/frozen/reference/model.py": "a6e1f2dbb6275cd09d4a8822bbe8faef95b59552de4ac1434ca5378328eb8409",
+        "native/frozen/reference/render.py": "922221d45c01f669c4df8166728471a9984124abc76f7cb56d479f569854c050",
+        "native/frozen/reference/reviewed.md": "b9840f5b19a6680c1c3f7ab159ee2bb6a6cfa501ce285358e485dcb77d445a68",
+        "native/frozen/reference/run.py": "93aefa9800de112f9c2ea1824c7e4e6d32dcb414b7f949e9bb0e7016ebebeefe",
+        "native/frozen/reference/source.json": "8703536df5624a682db11826927dd6dace45efce432d0a586023d2a33ae6e94d",
+        "native/frozen/reference/summary.json": "6af8496782b995d6309128678c46b82aee492e669edbbb4ca13eaa9c2157f365",
+        "native/frozen/regress.py": "7ed07d108f7a267a1c1a32440a35c041bb286d0b0e8e3f99465dd3a6125a3b90",
+        "native/frozen/results/after.json": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c",
+        "native/frozen/results/before.json": "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c",
+        "native/frozen/results/integration_ledger.json": "1ca6008cafb63997b24c2fb693b0ed11095310b987eaa94992562963e67da95a",
+        "native/frozen/results/ledger.html": "17fbdb5bd9e65a68d354f4765decf269cab9aec412a163f38e23cf8213ffd1f1",
+        "native/frozen/results/reference_comparison.json": "72e25a3557e8e3a7da51c6334d224cbe159e90037a4544433fb612d60e5a4d45",
+        "native/frozen/results/summary.json": "a063bcf88dc122ad2e83a59761e223f29bbe303f30ab6ec12a2c581287d04962",
+        "native/frozen/results.sha256": "140962dff61f8d3e14f5545bcbfbb856eba40d02b46ea5da6b759f6d890347cf",
+        "native/frozen/revisions.json": "b4ca90d9acdf42ccb4e4f7d91488a5fbdfcd59d127271c2f64f0a7ba4c12ae42",
+        "native/frozen/scenarios.py": "2f44ee4a4b69bba5484be9994d8474710e91165f70da631f1c0370647eb8a466",
+        "native/frozen/sims/calibration_engine.py": "c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6",
+        "native/frozen/sims/project_legacy.py": "6868c00cd5aad36da79f08ad8a30ec9b6acb284904ef794c1eb7249f360decac",
+        "native/frozen/sims/roundtrip_worn_to_the_bone.py": "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461",
+        "native/frozen/sims/travel_campaign.py": "c536646feefa6ab642fdc88b2f2ed34b3431f33cca7b3a549c250ad0471dd5dd",
+        "native/frozen/sims/travel_followup.py": "dc639d5d8492cd55c677ec041af9cd46139aa21832cba69c23a6601fd930f0e8",
+        "native/frozen/sims/travel_v02.py": "8b5400888a95d31c2ddcefa40a3fca753053f9c75529786304160e18b55feb08",
+        "native/frozen/sims/travel_v02_stabilization.py": "a2dbfdad93f2c3a47836e4947c1640e3e72e9f8f3d3cb13ee832e7af8049a5ec",
+        "native/frozen/sims/travel_v02_validation.py": "54e5ce1e1164b67e61f20342568981fd20c0ef4b154c67e9e9a3ab3a6af80082",
+        "native/frozen/validate.py": "9eac316119dd2b2d333f07ec51a4283350471db7a0feca625aa2694c6c9d4748",
+        "native/render.py": "6b8c290b4a861753a775ccd4b8495d562604d4452642e6fbde7f2f30015163e6"
+      }
+    }
+  },
+  "imported_columns": [
+    "package",
+    "original_member",
+    "sha256"
+  ],
+  "imported": {
+    "fixtures/baseline-regression.json": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "baseline-regression.json",
+      "4121bb9ed5517138787ab8a44202a5e39a61a2a399f75ccc950b3735c741a75f"
+    ],
+    "fixtures/campaign-settings.json": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "campaign-settings.json",
+      "58604f4f3f4ba6cb2b8dab84dc12a12b3787efa4c6ab826ed69e5c7f09c47685"
+    ],
+    "render_campaign.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "render_campaign.py",
+      "a686bf0fb27009e93fe6f24aec6122c4e7c8a584b8f6ea21aba9f4d2dfb62006"
+    ],
+    "replay.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "replay.py",
+      "7e3902a41cefb766a69188a31c72e5a567fa053514ec7b239fdcfda5b68a00d6"
+    ],
+    "sims/calibration_engine.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "sims/calibration_engine.py",
+      "c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6"
+    ],
+    "sims/roundtrip_worn_to_the_bone.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "sims/roundtrip_worn_to_the_bone.py",
+      "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461"
+    ],
+    "sims/travel_campaign.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "sims/travel_campaign.py",
+      "c536646feefa6ab642fdc88b2f2ed34b3431f33cca7b3a549c250ad0471dd5dd"
+    ],
+    "sims/travel_followup.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "sims/travel_followup.py",
+      "dc639d5d8492cd55c677ec041af9cd46139aa21832cba69c23a6601fd930f0e8"
+    ],
+    "sims/travel_v02.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "sims/travel_v02.py",
+      "8b5400888a95d31c2ddcefa40a3fca753053f9c75529786304160e18b55feb08"
+    ],
+    "sims/travel_v02_stabilization.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "sims/travel_v02_stabilization.py",
+      "a2dbfdad93f2c3a47836e4947c1640e3e72e9f8f3d3cb13ee832e7af8049a5ec"
+    ],
+    "sims/travel_v02_validation.py": [
+      "Asloria-Expedition-Travel-Campaign-Replay.zip",
+      "sims/travel_v02_validation.py",
+      "54e5ce1e1164b67e61f20342568981fd20c0ef4b154c67e9e9a3ab3a6af80082"
+    ],
+    "candidates/u1/controlled/ENGINE.sha256": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/ENGINE.sha256",
+      "fb4dcf9f61c1d6b20b2cbf98bd2a6d31842c289daae280962818aa63404ceae7"
+    ],
+    "candidates/u1/controlled/INPUTS.sha256": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/INPUTS.sha256",
+      "474159e0f43847f2d6f72c9881e7972cf664124d762896c0b0b371e4c065aa67"
+    ],
+    "candidates/u1/controlled/Integration.md": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/Integration.md",
+      "3800cd7ff1ac4d99431b1bf5f00ce36cc04216c11ddc00beb4b1b458fba04345"
+    ],
+    "candidates/u1/controlled/OUTPUTS.sha256": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/OUTPUTS.sha256",
+      "73d4c9dd482ea33edb72b03a77b2406e4ba597c2ea3211ead6ea1cdd1ac61863"
+    ],
+    "candidates/u1/controlled/README.md": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/README.md",
+      "b307de20cb45706a3dbb824afaf013e12aa0b17d6dea0a88426950854abfcbb9"
+    ],
+    "candidates/u1/controlled/Verification.md": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/Verification.md",
+      "fb629a27cbee00c3ace4eace78c425a5e877dfc1a5eafb88c045f16e8aa15fa2"
+    ],
+    "candidates/u1/controlled/accepted.zip": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/accepted.zip",
+      "0fdce4b8500992b052096c2a21da05f3472c82344e1ea7a3da5887f50d996ba6"
+    ],
+    "candidates/u1/controlled/evidence/acceptance.json": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/evidence/acceptance.json",
+      "0d7e2d3a46e1c0f4883bbc46c1ab79c248bb768d5eaf704b9a02e8b47a996d05"
+    ],
+    "candidates/u1/controlled/evidence/disabled.json": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/evidence/disabled.json",
+      "bfc9f63c8479dfd953615c53179e2ad6902e242d021666724f7651a75f2bd069"
+    ],
+    "candidates/u1/controlled/evidence/focused.json": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/evidence/focused.json",
+      "de2b23aa5b5f201e4bd9bf9f343cba725f6dcb1c5e226c7903db8368f1d85733"
+    ],
+    "candidates/u1/controlled/evidence/integrity.json": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/evidence/integrity.json",
+      "d62b1ed0ce8b0b5aee9457278c1b5f91fc7af33d2fead8c5209976483f09a3db"
+    ],
+    "candidates/u1/controlled/evidence/post_controls.json": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/evidence/post_controls.json",
+      "e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c"
+    ],
+    "candidates/u1/controlled/evidence/summary.json": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/evidence/summary.json",
+      "6ae702daf78bc61732a0e84f701f81f154e12dbdb0ab76a3a6b92fe852402363"
+    ],
+    "candidates/u1/controlled/patches/positional.patch": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/patches/positional.patch",
+      "21a654bb228371578aff4c67e91bb4db95b419309ffe1f3d590069057a0bae52"
+    ],
+    "candidates/u1/controlled/patches/review-delta.diff": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/patches/review-delta.diff",
+      "4216c6fb7ddbcf0b54262ba6153b8113935019f53059e6370ca31d8d97a0dcaf"
+    ],
+    "candidates/u1/controlled/patches/session.patch": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/patches/session.patch",
+      "cbf55a22b74586b3bf13ff36904ad4c529c18fa376cf6b4135fcf3005b064ee8"
+    ],
+    "candidates/u1/controlled/sims/calibration_engine.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/calibration_engine.py",
+      "7c284a202e14e037870fca1ad70f39974cfac490f9f990d2ec11e2dd15c79051"
+    ],
+    "candidates/u1/controlled/sims/evacuation.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/evacuation.py",
+      "da081d0b1f76d13e23c87e4124b6666a07546b63011901442bdc1cafd44b56ae"
+    ],
+    "candidates/u1/controlled/sims/roundtrip_worn_to_the_bone.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/roundtrip_worn_to_the_bone.py",
+      "5ec6b4991725ca900f6035e78a2c8e00b5079de736885552914948b70a931461"
+    ],
+    "candidates/u1/controlled/sims/travel_campaign.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/travel_campaign.py",
+      "c536646feefa6ab642fdc88b2f2ed34b3431f33cca7b3a549c250ad0471dd5dd"
+    ],
+    "candidates/u1/controlled/sims/travel_followup.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/travel_followup.py",
+      "2cdc9542647e9afd81e2576758f5a4575c45a491ece24cb9397eda3def4ff423"
+    ],
+    "candidates/u1/controlled/sims/travel_v02.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/travel_v02.py",
+      "8b5400888a95d31c2ddcefa40a3fca753053f9c75529786304160e18b55feb08"
+    ],
+    "candidates/u1/controlled/sims/travel_v02_stabilization.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/travel_v02_stabilization.py",
+      "a2dbfdad93f2c3a47836e4947c1640e3e72e9f8f3d3cb13ee832e7af8049a5ec"
+    ],
+    "candidates/u1/controlled/sims/travel_v02_validation.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/travel_v02_validation.py",
+      "54e5ce1e1164b67e61f20342568981fd20c0ef4b154c67e9e9a3ab3a6af80082"
+    ],
+    "candidates/u1/controlled/sims/u1_events.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/sims/u1_events.py",
+      "ea5bd1ec300d8a5fd7e749938b709e749b4c35731926df97a137938ba25952dc"
+    ],
+    "candidates/u1/controlled/verify.py": [
+      "Asloria_U1_Controlled_Integration_2026-12-18.zip",
+      "controlled/verify.py",
+      "8841f6eed98f1bd1573f8dc90b6cfbc9424dc4f768185cd093354417f40c5733"
+    ]
+  }
+}

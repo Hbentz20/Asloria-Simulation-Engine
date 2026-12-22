@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+/campaign-results.json
+/campaign-settings.json
+/baseline-regression.json
+/Expedition-Travel-Campaign-Validation.md
+/Claude-Handoff-Expedition-Travel-Campaign.md
+*.zip
+!candidates/u1/controlled/accepted.zip

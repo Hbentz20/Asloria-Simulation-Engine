@@ -1,0 +1,10 @@
+# Open issues · Stage 2B pending
+1. The creator’s PC folder is unavailable. Roughly 70 scripts were described. No recovery, replacement or supersession claim is made. When accessible, inventory it read-only and compare by hash before considering any import. Named gaps from Stage 1A follow below.
+2. The operational host and deployment path are unknown. Identify the real event producer and state owner before integration. A qualifying Brief Rest completion notification exists only as an explicit test input. No automatic completion, sleep timer or assumed trigger is wired. X01–X07 check refusals only.
+3. The requested Asloria_Stage1A_Code_Catalog.csv was absent by exact title. The supplied Asloria_Stage1A_Code.csv was verified against the asset index. Identity with an unseen alternate file cannot be asserted.
+4. Claude's native/controlled naming discrepancy is resolved by byte comparison. Its project patch chain and missing launchers remain unverified. The Gate A standalone description omits limited engine comparisons recorded by Stage 1A. Preserve the three historical blockers even though later decisions exist.
+5. The embedded reduced U1 reference omits ledger.html listed in its inner OUTPUTS.sha256. Stage 1A counted this across ten copies. Keep the full reference replay externally. No file was inserted. The controlled output set independently passes.
+6. Distributional equivalence requires a separately authorized 600-seed paired replay across 14 arms. No such replay is needed for deterministic acceptance. Keep the candidate under review pending GPT, Claude and creator review.
+
+## Documented missing companions
+`choice_matrix.py`, `commit_momentum.py`, `commit_reach.py`, `crit_sims.py`, `doctrine_move.py`, `doctrine_move2.py`, `doctrine_sims.py`, `dta_oracle.py`, `dta_sims.py`, `hitrun.py`, `melee_shot.py`, `move_check.py`, `ranged_sims.py`, `showdown_engine.py`, `showdown_open.py`, `showdown_open2.py`, `showdown_open3.py`, `showdown_sims.py`, `tempo_move.py`, `wheel_cunning.py`, `wheel_expr.py`, `wheel_sims.py`, `wheel_v2.py`, `wheel_v2_fights.py`, `wheel_v2_info.py`.

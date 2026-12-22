@@ -1,0 +1,200 @@
+--- calibration_engine.py
++++ calibration_engine.py
+@@ -1,4 +1,4 @@
+-"""Asloria calibration engine, 0-100 scale (review brief 2026-12-07).
++"""Asloria calibration engine, 0-100 scale (review brief 2026-12-07; Shove and shove trigger added 2026-12-07, MED_POLICY added 2026-12-08, defaults off, prior version archived as archive/calibration_engine_1ce0db17.py).
+ Attack: d20 + modA + modB (cap +7) vs Defense = armor + Poise mod + Vigor mod (cap +7; armor caps the bonus; penalties apply).
+ Damage: weapon die + (damage attr tens digit - 5), min 1. Guard = 6 + shield + training.
+ HP defaults to race HP × Vigor // 10 (Established 2026-12-07; race values Draft).
+@@ -440,7 +440,8 @@
+ MOM_LEGACY_DOCTRINES = False  # Established 2026-10-21 dissolution; True restores Doctrines in legacy mode only.
+ MOM_SHOULDER = True  # Established 2026-10-21; opt into defensive spending with mkit=("shoulder",).
+ MOM_CREST = True  # Established 2026-10-21; includes Crest decay and the Overwhelm Release.
+-MOM_EXTENDED_TRIGGERS = False  # Proposed, pending creator confirmation per 2026-12-07 brief; grapple, Prone and shove.
++MOM_EXTENDED_TRIGGERS = False  # test option: grapple, Prone and shove all award 1. Since 2026-12-07 grapple and Prone are Path gain-trigger abilities, not universal.
++MOM_SHOVE_TRIGGER = False  # Established 2026-12-07: shove is on the universal gain list (hit 1, shove 1, drop 2). False reproduces pre-2026-12-07 runs.
+ MOM_RELENTLESS_PATH = False  # Established 2026-10-21 Path-only, once per turn. Old cost/action are test placeholders.
+ MOM_DRIVE_POLICY = None  # test option 2026-12-07; optional callable(attacker, target, stats) -> Momentum to spend.
+ 
+@@ -459,6 +460,8 @@
+     awards = {"hit": 1, "drop": 2}
+     if MOM_EXTENDED_TRIGGERS:
+         awards.update(grapple=1, prone=1, shove=1)
++    if MOM_SHOVE_TRIGGER:
++        awards["shove"] = 1
+     points = [awards[trigger] for trigger in dict.fromkeys(triggers) if trigger in awards]
+     gained = min(sum(points[:2]), 3 - c._momentum_gained, c.mmax - c.mom)
+     if gained > 0:
+@@ -471,7 +474,7 @@
+ 
+ def momentum_shove(c, S, *, success, knocked_prone=False):
+     """Record an externally resolved shove for the optional trigger test."""
+-    if not (_current_momentum() and MOM_EXTENDED_TRIGGERS):
++    if not (_current_momentum() and (MOM_EXTENDED_TRIGGERS or MOM_SHOVE_TRIGGER)):
+         return 0
+     if c._momentum_turn:
+         c.m_attempt = True
+@@ -631,6 +634,65 @@
+         S["w_esc"]=S.get("w_esc",0)+1
+         if c.restrained: c.restrained=False
+         else: release(g)
++# Shove (Established 2026-12-07). Wrestle (Major). Basic Shove: no attack roll; the target makes a Footing save
++# (d20 + Might mod + Poise mod, cap 7) against the shover's Wrestle DC; Dodge and Shield Block don't apply.
++# Abilities ("shove_atk" in kit) let a Shove be an unarmed attack against Defense instead (Dodge and Shield Block apply);
++# such a fighter picks the likelier method each time. On success: push 5 ft or knock Prone (shover's choice).
++# Sim AI ("shove" in kit, SHOVE_AI on, fight_pos only): shove to push a foe out of reach of its pending Committed Strike,
++# or to knock it Prone when an ally who hasn't acted this round can reach it. Size and attack-roll Shove crits aren't modeled.
++SHOVE_AI=False
++def footing(c): return min(7, mod(c.A["Might"])+mod(c.A["Poise"]))
++def _shove_odds(c,t):
++    p_save = max(0, min(20, 21-(wdc(c)-footing(t))))/20
++    basic = 1-p_save
++    df = t.df-(2 if t.stag else 0)-(2 if t.prone else 0)-(2 if t.restrained else 0)
++    if t.ward and t.react and not t.ff: df += BLOCK_DEF if t.block else (2+t.ward_def if (t.dodge and not t.prone and not t.grab and not t.held) else 0)
++    atk = min(7, max(mod(c.A["Might"]), mod(c.A["Poise"]))+max(mod(c.A["Acuity"]), mod(c.A["Vigor"])))
++    attack_p = max(0, min(20, 21-(df-atk)))/20
++    return basic, attack_p
++def shove_wanted(c,t,foes):
++    if t.down or dist(c,t)>c.reach: return None
++    if t.commit is not None:
++        ct = t.commit[0]
++        if ct is not None and not ct.down and dist(t,ct)<=t.reach:
++            d_after = abs(t.pos+(5 if t.pos>c.pos else -5 if t.pos<c.pos else 5*t.back)-ct.pos)
++            if d_after>t.reach: return "push"
++    if not t.prone and any(x is not c and not x.down and not x.acted and dist(x,t)<=x.reach for x in c.side): return "prone"
++    return None
++def do_shove(c,t,S,effect):
++    if _current_momentum() and (MOM_EXTENDED_TRIGGERS or MOM_SHOVE_TRIGGER): c.m_attempt=True
++    basic, attack_p = _shove_odds(c,t)
++    use_attack = "shove_atk" in c.kit and attack_p>basic
++    S["shove_try"]=S.get("shove_try",0)+1; S["shove_atk" if use_attack else "shove_save"]=S.get("shove_atk" if use_attack else "shove_save",0)+1
++    if use_attack: ok = wrestle_roll(c,t,S)
++    else:
++        c.attacked=True; ok = d(20)+footing(t) < wdc(c)
++    if not ok: return False
++    S["shove_ok"]=S.get("shove_ok",0)+1; S["shove_"+effect]=S.get("shove_"+effect,0)+1
++    if effect=="push": push(c,t,5,S,0)
++    else: t.prone=True
++    if _current_momentum(): _momentum_event(c,S,"shove")
++    return True
++# Medical decision policy for simulated fighters (test option 2026-12-08; not a rule). "legacy" reproduces all
++# earlier results: bind Bleeding with a bandage (Major action) when Bleeding >= 2 or HP <= 2 x Bleeding + 2.
++# "never": never bind in combat (Bleeding still ends at the next Brief Rest). Non-legacy policies also let a
++# bleeding fighter Endure whenever it isn't binding (legacy: only once it has no bandage).
++# "threat": bind only when Bleeding alone would drop you to 0 HP within your next two turns (HP <= 2 x Bleeding),
++# or, in positional fights, when no living foe can reach you this round. Otherwise keep fighting.
++MED_POLICY="legacy"
++def _needs_bind(c, foes=None):
++    if not (c.bleed>0 and c.band>0): return False
++    if MED_POLICY=="legacy": return c.bleed>=2 or c.hp<=2*c.bleed+2
++    if MED_POLICY=="threat":
++        if c.hp<=2*c.bleed: return True
++        return bool(MOVE and foes) and all(dist(c,f)>speed_now(f)+f.reach for f in foes if not f.down)
++    if MED_POLICY=="never": return False
++    raise ValueError("MED_POLICY must be 'legacy', 'threat' or 'never'")
++def _endure_wanted(c):
++    """Grit Endure against Bleeding (called only when Bleeding, not Enduring, with spare Grit). Legacy: only with no
++    bandage left. Other policies: whenever the fighter isn't going to bind it."""
++    if MED_POLICY=="legacy": return c.bleed>=2 and c.band==0 or c.hp<=3*c.bleed
++    return c.bleed>=2 and not _needs_bind(c) or c.hp<=3*c.bleed
+ CUR_RND=0
+ STABILIZE=False   # expedition sims: a standing ally with a bandage may bandage a fallen ally (Use an Item, Major) when the side isn't outnumbered
+ def fight(s1,s2,maxr=60):
+@@ -660,7 +722,7 @@
+             c.react=True; c.ward=False; c.attacked=False; c.mgain=0
+             c.side=(s1 if c in s1 else s2)
+             c.allies_alive=any(x is not c and not x.down for x in c.side)
+-            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and (c.bleed>=2 and c.band==0 or c.hp<=3*c.bleed):
++            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and _endure_wanted(c):
+                 c.grit-=1; c.spent+=1; c.endure=ENDURE_TICKS; c.endures+=1; S["endure"]=S.get("endure",0)+1
+             if c.prone and not c.held: c.prone=False                      # stands up (half Speed; movement not modeled)
+             if c.pending: c.pending=False; c.g=min(c.gmax-c.sund,c.g+RALLY)
+@@ -692,7 +754,7 @@
+                     c.mom-=2; S["m_warcry"]=S.get("m_warcry",0)+1                       # Warlord Release: War Cry
+                     for x in c.side:
+                         if x is not c and not x.down: x.g=min(x.gmax-x.sund,x.g+2)
+-            needs_bind = c.bleed>0 and c.band>0 and (c.bleed>=2 or c.hp<=2*c.bleed+2)
++            needs_bind = _needs_bind(c)
+             if did_band: pass
+             elif c.g==0 and c.grit>0 and not c.standing and not c.shattered and (RALLY_CAP is None or c.rallies<RALLY_CAP):
+                 c.grit-=1; c.spent+=1; c.rallies+=1; c.pending=True
+@@ -899,7 +961,7 @@
+             c.acted=True; c.foes_ref=foes; c.S_ref=S; c.readied=False; c.shotexp=False; c.sprinted=False
+             c.react=True; c.ward=False; c.attacked=False; c.mgain=0; c.moved=0; c.moved_toward=0; c.meleed=False; c.m_attempt=False
+             c.allies_alive=any(x is not c and not x.down for x in c.side)
+-            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and (c.bleed>=2 and c.band==0 or c.hp<=3*c.bleed):
++            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and _endure_wanted(c):
+                 c.grit-=1; c.spent+=1; c.endure=ENDURE_TICKS; c.endures+=1; S["endure"]=S.get("endure",0)+1
+             # Shake It Off at the start of the turn for Impaled / Slowed when it matters (out of reach of every foe)
+             for fx,attr in (("impale","imp"),("slow","slow")):
+@@ -941,7 +1003,7 @@
+             if LIGHT_BOTH and c.cat=="finesse" and c.ward: c.harry=True
+             if c.noward: c.ward=False; c.react=False; c.noward=False; S["m_ruin_bite"]=S.get("m_ruin_bite",0)+1
+             if c.dazed_start and S["rnd"]==1: c.ward=False; c.harry=False; c.react=False
+-            needs_bind = c.bleed>0 and c.band>0 and (c.bleed>=2 or c.hp<=2*c.bleed+2)
++            needs_bind = _needs_bind(c, foes)
+             melee_threat=[f for f in foes if not f.ranged]
+             if c.ranged:
+                 # ---------------- archer
+@@ -1022,6 +1084,7 @@
+                 elif needs_bind: c.band-=1; c.bleed=0; S["bandaged"]+=1
+                 elif GRAPPLE and c.held and ((c.restrained and not PIN_SHORT) or ESCAPE_GRABBED): escape(c,S)
+                 elif GRAPPLE and c.style=="grappler" and in_reach: grapple_turn(c,t,S)
++                elif SHOVE_AI and in_reach and "shove" in c.kit and shove_wanted(c,t,foes): do_shove(c,t,S,shove_wanted(c,t,foes))
+                 elif wants_commit:
+                     c.commit=(t,c.harry); S["c_decl"]=S.get("c_decl",0)+1; c.commit_last=S["rnd"]; c.mom-=COMMIT_MOM; c.m_attempt=True
+                     if COMMIT_NO_REACT: c.ward=False; c.react=False
+@@ -1089,7 +1152,7 @@
+ def _blind_plan(c,foes):
+     if getattr(c,"forced",None): m=c.forced; return m[0],(m[1],None if m[1] in ("rally","bind") else min(foes,key=lambda f:(f.g,f.hp)))
+     t=min(foes,key=lambda f:(f.g,f.hp))
+-    needs_bind = c.bleed>0 and c.band>0 and (c.bleed>=2 or c.hp<=2*c.bleed+2)
++    needs_bind = _needs_bind(c)
+     if c.g==0 and c.grit>0 and not c.standing and not c.shattered and (RALLY_CAP is None or c.rallies<RALLY_CAP): maj=("rally",None)
+     elif needs_bind: maj=("bind",None)
+     else:
+@@ -1103,7 +1166,7 @@
+     on_me=[f for f in foes if f in heard and heard[f][1][1] is c]
+     commits_on_me=[f for f in on_me if heard[f][1][0]=="commit"]
+     unheard=[f for f in foes if f not in heard]
+-    needs_bind = c.bleed>0 and c.band>0 and (c.bleed>=2 or c.hp<=2*c.bleed+2)
++    needs_bind = _needs_bind(c)
+     # target: break a Committed foe whose Guard is gone (a hit to HP breaks it); avoid Warding foes if another is open
+     def score(f):
+         p=heard.get(f); s=0
+@@ -1173,7 +1236,7 @@
+             if not foes: break
+             standing_at_start = c.standing
+             _momentum_start(c, S, attempted=c.plan[1][0] == "commit")
+-            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and (c.bleed>=2 and c.band==0 or c.hp<=3*c.bleed):
++            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and _endure_wanted(c):
+                 c.grit-=1; c.spent+=1; c.endure=ENDURE_TICKS; c.endures+=1
+             if c.prone and not c.held: c.prone=False
+             mi,maj=c.plan
+@@ -1240,7 +1303,7 @@
+ def _w_blind(c,foes):
+     if getattr(c,"forced",None): return (c.forced, None if c.forced=="guard" else min(foes,key=lambda f:(f.g,f.hp)))
+     t=min(foes,key=lambda f:(f.g,f.hp))
+-    needs_bind = c.bleed>0 and c.band>0 and (c.bleed>=2 or c.hp<=2*c.bleed+2)
++    needs_bind = _needs_bind(c)
+     if c.g==0 and c.grit>0 and not c.standing and not c.shattered and (RALLY_CAP is None or c.rallies<RALLY_CAP): return ("rally",None)
+     if needs_bind: return ("bind",None)
+     if (0<t.g<=c.die//2+1+c.dmg+HARRY+2) and not c.standing and not getattr(c,"nocommit",False): return ("commit",t)
+@@ -1265,7 +1328,7 @@
+             elif "readfight" in c.kit and c.focus>0 and f not in c.side and not getattr(c,"_rf",False):
+                 c.focus-=1; c._rf=True; vis[f]=p                                    # Focus: Read the Fight (once a round)
+         heard=vis
+-    needs_bind = c.bleed>0 and c.band>0 and (c.bleed>=2 or c.hp<=2*c.bleed+2)
++    needs_bind = _needs_bind(c)
+     on_me=[f for f in foes if f in heard and heard[f][1] is c and heard[f][0] in ("press","commit")]
+     unheard=[f for f in foes if f not in heard]
+     if c.g==0 and c.grit>0 and not c.standing and not c.shattered and (RALLY_CAP is None or c.rallies<RALLY_CAP):
+@@ -1358,7 +1421,7 @@
+             standing_at_start = c.standing
+             _momentum_start(c, S, attempted=c.plan[0] == "commit")
+             c.attacked=False; c.mgain=0; c.t_on=False; c.t_off=getattr(c,"t_off",False)
+-            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and (c.bleed>=2 and c.band==0 or c.hp<=3*c.bleed):
++            if ENDURE and c.bleed and not c.endure and c.spare_grit()>0 and _endure_wanted(c):
+                 c.grit-=1; c.spent+=1; c.endure=ENDURE_TICKS; c.endures+=1
+             if c.prone and not c.held: c.prone=False
+             kind,t=c.plan

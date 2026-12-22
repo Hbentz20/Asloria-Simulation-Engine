@@ -1,0 +1,6 @@
+# Execution boundaries
+The root replay launcher delegates to travel_campaign.py and then the report renderer. Its settings are hard-coded in source. The JSON under fixtures is an archived expectation, so changing that file cannot change a run. travel_followup loads the engine by path and digest. Stabilization temporarily binds that exact module while loading the Worn roster and restores the import context. Keep the seven sibling files together.
+
+The route covers 80 outward units, three site days and 84 back. Four travelers face three raiders. Adequate supplies, 25% rough field nights, 30% travel encounters and 60% site encounters remain pinned. The campaign enables rejoin, sets medical AI to never and disables Shove AI, Momentum and engine stabilization. Its own post-fight handling remains intact. Seeds 260208–260807 are paired by slot. Camp, encounter, travel, injury, Tend and rest draws use distinct keys. Added days have their own phase keys.
+
+Never put both sims directories on the import path. U1 has a separate interpreter and temporary replay tree. Its single accepted.zip is required by the unmodified verifier to reconstruct the base, frozen fixtures and expected comparisons. Five identical sources are retained in both trees to preserve loader integrity. No package installation, discovery hooks or default launchers connect them.

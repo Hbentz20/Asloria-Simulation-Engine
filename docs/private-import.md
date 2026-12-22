@@ -1,0 +1,5 @@
+# Proposed private import · unexecuted
+1. After explicit Stage 2B authorization, retain the reviewed ZIP and its detached digest. Extract a clean copy. Verify the checksums and rerun the offline tests. Review the embedded native archive and scan for secrets again.
+2. Initialize local Git on a review branch in that clean copy. Stage only the manifest paths plus the checksum file. Compare the staged list and exported index bytes with the reviewed tree. Commit once and record the commit ID alongside the ZIP hash.
+3. Create a new empty private repository with no template, integrations or automatic workflows. Confirm owner, visibility and empty refs before adding its remote. Push only the review branch. Do not touch the Bible bridge or any existing repository.
+4. Verify a fresh clone by checksum and deterministic tests. Promote the reviewed commit to main only after approval. Keep U1 opt-in. Archive the repository and revoke access if validation fails. For later corrections use revert commits and retain the original ZIP. Never force-push or delete source archives.

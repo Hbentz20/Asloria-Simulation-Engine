@@ -1,0 +1,334 @@
+{
+  "U1 reference replay": {
+    "actual": "1e3c0695ca5dbf4195cacc5633f7010b4c2f045bd123604f22e950bf39ec63a2",
+    "expected": "1e3c0695ca5dbf4195cacc5633f7010b4c2f045bd123604f22e950bf39ec63a2",
+    "status": "PASS"
+  },
+  "campaign/HP after Guard": {
+    "actual": [
+      0,
+      2
+    ],
+    "expected": [
+      0,
+      2
+    ],
+    "status": "PASS"
+  },
+  "campaign/Tend cap": {
+    "actual": 7,
+    "expected": 7,
+    "status": "PASS"
+  },
+  "campaign/guard stops overflow": {
+    "actual": [
+      0,
+      10
+    ],
+    "expected": [
+      0,
+      10
+    ],
+    "status": "PASS"
+  },
+  "campaign/hp": {
+    "actual": [
+      6,
+      9,
+      11,
+      14
+    ],
+    "expected": [
+      6,
+      9,
+      11,
+      14
+    ],
+    "status": "PASS"
+  },
+  "campaign/hp_hit_10": {
+    "actual": [
+      0,
+      1,
+      1
+    ],
+    "expected": [
+      0,
+      1,
+      1
+    ],
+    "status": "PASS"
+  },
+  "campaign/hp_hit_8": {
+    "actual": [
+      2,
+      0,
+      0
+    ],
+    "expected": [
+      2,
+      0,
+      0
+    ],
+    "status": "PASS"
+  },
+  "campaign/hp_hit_9": {
+    "actual": [
+      1,
+      1,
+      0
+    ],
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "status": "PASS"
+  },
+  "campaign/initiative_lead": {
+    "actual": [
+      "lead",
+      2
+    ],
+    "expected": [
+      "lead",
+      2
+    ],
+    "status": "PASS"
+  },
+  "campaign/initiative_trail": {
+    "actual": [
+      "trail",
+      2
+    ],
+    "expected": [
+      "trail",
+      2
+    ],
+    "status": "PASS"
+  },
+  "campaign/injury": {
+    "actual": [
+      20,
+      -2,
+      4
+    ],
+    "expected": [
+      20,
+      -2,
+      4
+    ],
+    "status": "PASS"
+  },
+  "campaign/legacy hp": {
+    "actual": 10,
+    "expected": 10,
+    "status": "PASS"
+  },
+  "campaign/race3": {
+    "actual": 17,
+    "expected": 17,
+    "status": "PASS"
+  },
+  "campaign/rest": {
+    "actual": [
+      8,
+      2
+    ],
+    "expected": [
+      8,
+      2
+    ],
+    "status": "PASS"
+  },
+  "campaign/rest denied": {
+    "actual": [
+      8,
+      2
+    ],
+    "expected": [
+      8,
+      2
+    ],
+    "status": "PASS"
+  },
+  "campaign/sheet": {
+    "actual": [
+      0,
+      0,
+      11,
+      1,
+      6,
+      9
+    ],
+    "expected": [
+      0,
+      0,
+      11,
+      1,
+      6,
+      9
+    ],
+    "status": "PASS"
+  },
+  "project/HP after Guard": {
+    "actual": [
+      0,
+      2
+    ],
+    "expected": [
+      0,
+      2
+    ],
+    "status": "PASS"
+  },
+  "project/guard stops overflow": {
+    "actual": [
+      0,
+      10
+    ],
+    "expected": [
+      0,
+      10
+    ],
+    "status": "PASS"
+  },
+  "project/hp": {
+    "actual": [
+      8,
+      9,
+      10,
+      12
+    ],
+    "expected": [
+      8,
+      9,
+      10,
+      12
+    ],
+    "status": "PASS"
+  },
+  "project/hp_hit_10": {
+    "actual": [
+      0,
+      1,
+      1
+    ],
+    "expected": [
+      0,
+      1,
+      1
+    ],
+    "status": "PASS"
+  },
+  "project/hp_hit_8": {
+    "actual": [
+      2,
+      0,
+      0
+    ],
+    "expected": [
+      2,
+      0,
+      0
+    ],
+    "status": "PASS"
+  },
+  "project/hp_hit_9": {
+    "actual": [
+      1,
+      1,
+      0
+    ],
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "status": "PASS"
+  },
+  "project/initiative_lead": {
+    "actual": [
+      "lead",
+      2
+    ],
+    "expected": [
+      "lead",
+      2
+    ],
+    "status": "PASS"
+  },
+  "project/initiative_trail": {
+    "actual": [
+      "trail",
+      2
+    ],
+    "expected": [
+      "trail",
+      2
+    ],
+    "status": "PASS"
+  },
+  "project/injury": {
+    "actual": [
+      20,
+      -2,
+      4
+    ],
+    "expected": [
+      20,
+      -2,
+      4
+    ],
+    "status": "PASS"
+  },
+  "project/sheet": {
+    "actual": [
+      0,
+      0,
+      11,
+      1,
+      6,
+      9
+    ],
+    "expected": [
+      0,
+      0,
+      11,
+      1,
+      6,
+      9
+    ],
+    "status": "PASS"
+  },
+  "travel_campaign.deterministic with fixed tape": {
+    "actual": 10,
+    "expected": 10,
+    "status": "PASS"
+  },
+  "travel_followup.recovery_matrix": {
+    "actual": 6,
+    "expected": 6,
+    "status": "PASS"
+  },
+  "travel_v02_validation.deterministic": {
+    "actual": [
+      "F3",
+      "F4",
+      "F5",
+      "F8"
+    ],
+    "expected": [
+      "F3",
+      "F4",
+      "F5",
+      "F8"
+    ],
+    "status": "PASS"
+  },
+  "unchanged RNG state": {
+    "actual": true,
+    "expected": true,
+    "status": "PASS"
+  }
+}

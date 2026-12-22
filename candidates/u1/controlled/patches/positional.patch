@@ -1,0 +1,99 @@
+--- a/sims/calibration_engine.py
++++ b/sims/calibration_engine.py
+@@ -924,13 +924,19 @@
+         push(c, t, 5 * spend, S, 0)
+ 
+ 
+-def fight_pos(s1,s2,maxr=60):
++_POSITION_EVENTS = ContextVar("positional_events", default=None)
++
++
++def fight_pos(s1,s2,maxr=60,*,events=None):
++    """events binds an initialized live session. Omit for the original simulation."""
+     global PRONE_ATK, MOVE
+     old_prone, old_move = PRONE_ATK, MOVE
++    token = _POSITION_EVENTS.set(events)
+     PRONE_ATK=1; MOVE=True
+     try:
+         return _fight_pos(s1, s2, maxr)
+     finally:
++        _POSITION_EVENTS.reset(token)
+         PRONE_ATK, MOVE = old_prone, old_move
+ 
+ 
+@@ -938,9 +944,15 @@
+     global CUR_RND
+     CUR_RND = 0
+     allc=s1+s2
+-    for c in allc: c.reset()
+-    for c in s1: c.side=s1; c.pos=0; c.back=-1
+-    for c in s2: c.side=s2; c.pos=START_DIST; c.back=1
++    events = _POSITION_EVENTS.get()
++    if events is None:
++        for c in allc: c.reset()
++        for c in s1: c.side=s1; c.pos=0; c.back=-1
++        for c in s2: c.side=s2; c.pos=START_DIST; c.back=1
++    else:
++        events.attach(tuple(allc))
++        for c in s1: c.side=s1; c.back=-1
++        for c in s2: c.side=s2; c.back=1
+     S=dict(att=0,hit=0,pc=0,oc=0,brk=None,rnd=0,exp_hp=0,bleed_hp=0,bandaged=0)
+     while S["rnd"]<maxr:
+         if _expedition_stop(s1, s2, S):
+@@ -953,10 +965,28 @@
+             c.t_on=False; c.t_off=False; c.plie_used=False; c._ea=False; c.m_rgain=0; c.hit_round=set(); c.acted=False
+             if TEMPO and "enavant" in c.kit and not c.down and c.tempo>=2 and c.tempo>=c.tmax-1:
+                 tspend(c,2,S,"enavant"); c._ea=True
+-        for c in sorted(allc,key=lambda c:(100 if c._ea else 0)+d(20)+c.init+random.random(),reverse=True):
+-            if c.down: continue
++        order = sorted(allc,key=lambda c:(100 if c._ea else 0)+d(20)+c.init+random.random(),reverse=True)
++        if events is not None: events.initiative(tuple(order), CUR_RND)
++        for c in order:
++            if c.down:
++                if events is not None: events.turn_end(c, S, "skipped")
++                continue
++            if events is not None:
++                # After the GM closes combat, retain the remaining slots in order.
++                # Never grant normal enemy actions in the outside-round phase.
++                if events.ended:
++                    events.turn_end(c, S, "outside")
++                    continue
++                if events.turn_start(c, S):
++                    events.turn_end(c, S, "supplied")
++                    continue
+             foes=[f for f in (s2 if c in s1 else s1) if not f.down]
+-            if not foes: break
++            if not foes:
++                if events is None: break
++                events.encounter_boundary(S)
++                if not events.ended: break
++                events.turn_end(c, S, "outside")
++                continue
+             standing_at_start = c.standing
+             c.acted=True; c.foes_ref=foes; c.S_ref=S; c.readied=False; c.shotexp=False; c.sprinted=False
+             c.react=True; c.ward=False; c.attacked=False; c.mgain=0; c.moved=0; c.moved_toward=0; c.meleed=False; c.m_attempt=False
+@@ -990,6 +1020,9 @@
+                 foes=[f for f in (s2 if c in s1 else s1) if not f.down]
+                 if not foes:
+                     _momentum_end(c)
++                    if events is not None:
++                        events.turn_end(c, S, "native")
++                        if events.ended: continue
+                     break
+             c.harry=False
+             # ---- target choice
+@@ -1130,9 +1163,14 @@
+             _record_full_turn(c)
+             if standing_at_start and c.standing: c.standing=False; c.down=True
+             _momentum_end(c)
++            if events is not None: events.turn_end(c, S, "native")
++        if events is not None and events.ended: break
+         if not(any(not c.down for c in s1) and any(not c.down for c in s2)): break
+     S["timeout"] = any(not c.down for c in s1) and any(not c.down for c in s2)
+     _momentum_finish(allc)
++    if events is not None:
++        if events.ended: S["timeout"] = False
++        events.exit(S)
+     return any(not c.down for c in s1) and not any(not c.down for c in s2), S
+ 
+ # ======================= Declare-then-act round (PROTOTYPE, PROPOSED 2026-10-19) =======================
