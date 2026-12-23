@@ -1,0 +1,28 @@
+18 PASS 0 FAIL
+Focused checks 76 PASS {'Reset': 30, 'A': 4, 'C': 2, 'B': 11, 'D': 8, 'E': 21}
+PASS campaign c3e39f926892cdc163df0c0153848e76a10a0fa648c6128c890ebb50d5018ec6 10 archived checks, no campaign arms
+Acceptance PASS 9 boundaries, 8 disabled comparisons
+Host acceptance 127 PASS
+Controlled integration checks passed. 15 focused records including reused evidence.
+PASS reference_fixtures 55
+PASS reference_branches 120
+PASS reference_events 269
+PASS scenarios 7
+PASS paths 27
+PASS checkpoints 156
+PASS disabled driver 30/30 without loading U1
+PASS maintained entry 8/8 omitted or explicit None
+PASS post-integration controls 30/30
+PASS driver 23
+PASS support 96
+PASS atomic 25
+0d7e2d3a46e1c0f4883bbc46c1ab79c248bb768d5eaf704b9a02e8b47a996d05  acceptance.json
+29c5a97858d9f96ee441afb6ec645707f2f23566c989966de51669520cbfee28  candidate.json
+bfc9f63c8479dfd953615c53179e2ad6902e242d021666724f7651a75f2bd069  disabled.json
+4ae394d8bf5fdedccf2866dcb3395d55ae5ba6e13da603a2cf2b9ee7d1dd06cc  events.json
+b8a15eccdf6569c098b1f22eb3361bb866cfd201e3728728aeb99a422897efc7  focused.json
+b29e54a5afb66e110cffa73a23a633f290128e8c75fc6020228edcfdb885ab26  focused_events.json
+a0fd588f6fb356ef057e024a0b44d829e308db38074c71307f9893529cbd129b  host_checks.json
+2e25151b3ab53c3f3c2a7d3ff46dedde4811893af9316d217b4fc56b52439cc5  maintained.json
+e11faab8de2c1f6422f44cbba508a494da3bf05f3856f0155f3eaddefd71d70c  post_controls.json
+81726b23e618106ffde556895f5f7544b2b29922ca1bfd620ccba69bc6ae5e79  reach.json
