@@ -1,0 +1,73 @@
+C1 45 PASS 0 FAIL
+  PASS P scripted immediate
+  PASS P scripted overnight
+  PASS P scripted missing dice
+  PASS P native immediate
+  PASS P native overnight
+  PASS P native missing dice
+  PASS R scripted immediate
+  PASS R scripted overnight
+  PASS R scripted missing dice
+  PASS R native immediate
+  PASS R native overnight
+  PASS R native missing dice
+  PASS B scripted immediate
+  PASS B scripted overnight
+  PASS B scripted missing dice
+  PASS B native immediate
+  PASS B native overnight
+  PASS B native missing dice
+  PASS M scripted immediate
+  PASS M scripted overnight
+  PASS M scripted missing dice
+  PASS M native immediate
+  PASS M native overnight
+  PASS M native missing dice
+  PASS 12 HP fall native=False
+  PASS 12 HP fall native=True
+  PASS immediate leg penalty
+  PASS leg limits next slot
+  PASS maiming progression P
+  PASS maiming progression R
+  PASS Guard absorption
+  PASS below threshold
+  PASS invalid severity
+  PASS native target mismatch
+  PASS second missing evidence
+  PASS legacy scripted patient
+  PASS legacy bearer hit
+  PASS partial native pair
+  PASS fall cannot replace threshold evidence
+  PASS threshold cannot replace fall
+  PASS unused evidence rejected
+  PASS unsupported same site fails closed
+  PASS Injury before following push
+  PASS missing new Injury record P
+  PASS missing new Injury record R
+C2 26 PASS 0 FAIL
+  PASS hauler moved before medic
+  PASS medic can approach and bind
+  PASS distant bind denied
+  PASS first moves solo R
+  PASS first moves solo B
+  PASS solo cap enforced
+  PASS ineligible first releases
+  PASS Support 0 5 5
+  PASS Support 0 5 10
+  PASS Support 0 10 10
+  PASS Support -5 5 10
+  PASS Support 5 5 5
+  PASS Support 0 5 -10
+  PASS return and Interact
+  PASS pair releases even at reach limit
+  PASS zero
+  PASS bool
+  PASS fraction
+  PASS unknown
+  PASS patient
+  PASS nonholder
+  PASS missing target
+  PASS extra
+  PASS contested movement
+  PASS wrong actor
+  PASS rollback prior bind

@@ -72,33 +72,180 @@ def _commands(commands):
 
 
 class _Events(events.EvacuationEvents):
-    def _actions(self, key):
-        # A downed actor or an already closed round cannot silently accept a command.
+    def __init__(self, session, **kwargs):
+        super().__init__(session, **kwargs)
+        self.consumed = set()
+        self.checked = {k: session.f[k].inj_thr for k in session.host.group}
+        self.injury_dice = {r: u.Tape(*values) for (r, kind), values in self.rolls.items()
+                            if kind == "injury"}
+        self.original_attack = engine.attack
+        self.target = None
+
+    def _threshold(self, key, before, source, attacker, dice=None):
+        """Count only new HP threshold events. A fall is a separate Ebb event."""
+        x = self.session
+        f = x.f[key]
+        if f.inj_thr == self.checked[key]:
+            return
+        if f.inj_thr != self.checked[key] + 1 or len(f.thr_sizes) != f.inj_thr:
+            raise HostError(f"THRESHOLD_LEDGER {key}")
+        margin = f.thr_sizes[-1]
         try:
-            used = super()._actions(key)
-        except (KeyError, IndexError, TypeError) as error:
-            raise HostError("Malformed or incomplete U1 input") from error
-        if used:
-            self.consumed.add((self.number, key))
-        return used
+            if source == "native":
+                tape = self.injury_dice.get(self.number)
+                if tape is None or len(tape.values) < 2:
+                    raise Unsupported("missing native Injury dice (d10, d100)")
+                dice = (tape.die(10), tape.die(100))
+            elif len(dice) != 2:
+                raise Unsupported("expected scripted Injury dice (d10, d100)")
+            location, severity = dice
+            tape = u.Tape(location, severity)
+            if key == "P":
+                # The cleared strike already consumed the inline pair for P.
+                if source == "native":
+                    x.injury(margin, tape)
+                    tape.finish()
+            else:
+                # Use the same table and immediate sheet effects as Evacuation.injury.
+                record = u.S.Member(x.trav[key], f.hp, f.grit, f.focus)
+                u.S.add_injury(record, tape, margin)
+                tape.finish()
+                (loc, level), = record.injuries.items()
+                if (any(old == loc for old, _ in f.injuries + f.combat_injuries)
+                        or u.S.rank(x.host.graves.get(key, {}).get(loc, "scar")) >= 2):
+                    raise Unsupported("Repeated location needs resolved progression")
+                engine._add_combat_injury(f, loc, ("light", "serious", "maiming")[level-1])
+        except (KeyError, IndexError, ValueError, TypeError, Unsupported) as error:
+            raise HostError(f"UNRESOLVED_THRESHOLD {key}: {error}") from error
+        if len(f.combat_injuries) != before + 1:
+            raise HostError(f"UNRESOLVED_THRESHOLD {key}: missing Injury record")
+        loc, level = f.combat_injuries[-1]
+        if loc != u.S.LOCATIONS[location-1] or (key == "P" and
+                x.member.injuries.get(loc) != {"light": 1, "serious": 2, "maiming": 3}[level]):
+            raise HostError(f"UNRESOLVED_THRESHOLD {key}: inconsistent Injury")
+        if loc == "legs" and level != "light" and not hasattr(f, "u1_base_speed"):
+            f.u1_base_speed = f._combat_injury_base["speed"]
+        f.g = min(f.g, max(0, f.gmax - f.sund))
+        f.focus = min(f.focus, f.focusmax)
+        x.health_sync()
+        self.checked[key] += 1
+        self.emit("threshold_injury", actor=attacker, target=key, source=source,
+                  round=x.round, margin=margin,
+                  hit=f.inj_thr, threshold=f.wt, damage=f.wt+margin, dice=[location, severity],
+                  location=loc, severity=level)
+
+    def _verify_thresholds(self):
+        for key, count in self.checked.items():
+            if self.session.f[key].inj_thr != count:
+                raise HostError(f"UNRESOLVED_THRESHOLD {key}: unverified hit")
+
+    def _native_attack(self, attacker, victim, stats, committed=False):
+        # Observe each real attack before any follow-up. Never retarget it.
+        key = self._by_fighter[victim]
+        if attacker is self.session.f["F"] and self.session.holders:
+            if self.target is None:
+                raise Unsupported("X03: supply a target for a screened patient")
+            if key != self.target:
+                raise Unsupported("X03: native target differs from declaration")
+            self.consumed.add((self.number, "F"))
+        before = len(victim.combat_injuries)
+        result = self.original_attack(attacker, victim, stats, committed)
+        if key in self.checked:
+            self._threshold(key, before, "native", self._by_fighter[attacker])
+        return result
+
+    def _hit(self, actor, *args):
+        x = self.session
+        target = "P" if actor == "F" else actor
+        if args and isinstance(args[0], str):
+            target, *args = args
+            if actor != "F" or target not in self.checked:
+                raise Unsupported("X03: invalid scripted target")
+        f = x.f[target]
+        before = len(f.combat_injuries)
+        # The established inline order is total, damage, responder, method,
+        # then Injury location/severity and any separate patient fall dice.
+        evidence = args[4:]
+        try:
+            result = x.strike(target, *(args if target == "P" else args[:4]))
+        except (Unsupported, ValueError, IndexError, TypeError) as error:
+            if f.inj_thr != self.checked[target]:
+                raise HostError(f"UNRESOLVED_THRESHOLD {target}: {error}") from error
+            raise
+        if target != "P" and evidence and f.inj_thr == self.checked[target]:
+            raise HostError("Unused Injury dice")
+        self._threshold(target, before, "scripted", "F", evidence[:2] if target == "P" else evidence)
+        return result
+
+    def _actions(self, key):
+        commands = self.actions.get((self.number, key))
+        if commands is None:
+            return False
+        x = self.session
+        if not x.do(key, "start"):
+            raise HostError("Invalid turn start")
+        for command in commands:
+            op, *args = command
+            try:
+                if op == "push" and (key == "F" or len(args) != 1):
+                    if (key != "F" or len(args) != 2 or args[0] not in x.holders
+                            or self.ended or x.turns[key].incap):
+                        raise Unsupported("X06: expected a resolved foe push on a holder")
+                    ok = x.push(*args)
+                elif op == "hit":
+                    ok = self._hit(key, *args)
+                else:
+                    ok = x.do(key, *command)
+            except (KeyError, IndexError, TypeError) as error:
+                raise HostError("Malformed or incomplete U1 input") from error
+            if not ok:
+                raise RuntimeError(("Illegal U1 action", key, command))
+            self._verify_thresholds()
+            self.emit("action", actor=key, command=command)
+        self.consumed.add((self.number, key))
+        return True
 
     def turn_start(self, actor, stats):
         key = self._by_fighter[actor]
         x = self.session
         x._refresh_reach()
-        if (self.number, key) not in self.actions:
-            if key in x.holders or (key == "P" and x.holders) or actor.grab or actor.held:
+        commands = self.actions.get((self.number, key))
+        self.target = None
+        if commands and commands[0][0] == "native_target":
+            # X03 stays closed. The supplied target must agree with the driver.
+            if (key != "F" or len(commands) != 1 or len(commands[0]) != 2
+                    or commands[0][1] not in x.holders or actor.grab or actor.held):
+                raise Unsupported("X03: expected one declared native holder target")
+            self.target = commands[0][1]
+            self._positions = {k: x.f[k].pos for k in [*x.holders, "P"]}
+        else:
+            if commands is None and (key in x.holders or (key == "P" and x.holders)
+                                     or actor.grab or actor.held):
                 raise Unsupported("X06: supply held or linked movement explicitly")
-        return super().turn_start(actor, stats)
+            if super().turn_start(actor, stats):
+                return True
+        # Only the native slot uses the observer. The cleared scripted path
+        # clones engine.attack with its own fixed dice and needs the original.
+        engine.attack = self._native_attack
+        return False
 
     def turn_end(self, actor, stats, route):
+        engine.attack = self.original_attack
+        self._verify_thresholds()
+        if (route == "native" and self.session.p.down and self.session.ebb == "none"
+                and (self.number, "fall") not in self.rolls):
+            raise HostError("Missing native fall roll")
         super().turn_end(actor, stats, route)
+        self._verify_thresholds()
         x = self.session
         x._refresh_reach()
         if any(x.f[k].down and x.f[k].hp <= 0 for k in x.host.group if k != "P"):
             raise Unsupported("Second Dying actor needs another patient session")
 
     def exit(self, stats):
+        self._verify_thresholds()
+        for tape in self.injury_dice.values():
+            tape.finish()
         super().exit(stats)
         if any(commands and slot not in self.consumed for slot, commands in self.actions.items()):
             raise HostError("UNPLAYED_COMMAND")
@@ -132,7 +279,7 @@ class Host(base.Host):
             if key not in x.f or not 1 <= r <= maxr or not isinstance(cmds, (tuple, list)):
                 raise HostError("UNSCHEDULED")
             _commands(cmds)
-        if any(k not in ("end", "fall") or not 1 <= r <= maxr for r, k in rolls):
+        if any(k not in ("end", "fall", "injury") or not 1 <= r <= maxr for r, k in rolls):
             raise HostError("ROLL_SLOT")
         if end_after is not None and (not isinstance(end_after, tuple) or len(end_after) != 2
                                       or end_after[1] not in x.f or not 1 <= end_after[0] <= maxr):
@@ -140,9 +287,11 @@ class Host(base.Host):
         binding = _Events(x, actions=actions, rolls=rolls,
                           declare=lambda r, k: (r, k) == end_after,
                           observe=lambda kind, b, data: self.event(kind, **data))
-        binding.consumed = set()
         with _atomic(self):
-            return engine.fight_pos(s1, s2, maxr, events=binding)
+            try:
+                return engine.fight_pos(s1, s2, maxr, events=binding)
+            finally:
+                engine.attack = binding.original_attack
 
     def defeated(self):
         if self.state not in ("combat", "hidden"):
@@ -159,6 +308,8 @@ class Host(base.Host):
             if not isinstance(cmds, (list, tuple)):
                 raise HostError("COMMAND")
             _commands(cmds)
+            if any(cmd[0] in ("hit", "push", "native_target") for cmd in cmds):
+                raise Unsupported("Attack and push require a combat slot")
         with _atomic(self):
             return super().outside_round(order, commands, rolls)
 
