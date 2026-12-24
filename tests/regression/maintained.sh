@@ -1,7 +1,7 @@
 #!/bin/sh
 # All output from archived tools goes into a disposable tree.
 set -eu
-sha256sum --quiet -c manifests/hashes.sha256
+sha256sum --quiet -c manifests/u1-final.sha256
 p=candidates/u1/host_v2
 (cd "$p" && sha256sum --quiet -c candidate.sha256)
 tmp=$(mktemp -d)
@@ -19,4 +19,4 @@ cp -R candidates sims tests fixtures "$tmp/"
     sha256sum --quiet -c "$p/base.sha256"
     (cd "$p/results" && sha256sum *.json)
 )
-sha256sum --quiet -c manifests/hashes.sha256
+sha256sum --quiet -c manifests/u1-final.sha256

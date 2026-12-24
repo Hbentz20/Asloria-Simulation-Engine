@@ -54,11 +54,13 @@ def _atomic(host):
         raise
 
 
-def _commands(commands):
+def _commands(actor, commands):
     for cmd in commands:
         if not isinstance(cmd, (tuple, list)) or not cmd:
             raise HostError("COMMAND")
         op, *args = cmd
+        if op in ("prone", "grab", "incap") and args and args != [actor]:
+            raise Unsupported(f"{op} is self-only")
         if op in ("start", "end", "next_round"):
             raise Unsupported("Driver owns turn boundaries")
         if op == "move":
@@ -278,7 +280,7 @@ class Host(base.Host):
         for (r, key), cmds in actions.items():
             if key not in x.f or not 1 <= r <= maxr or not isinstance(cmds, (tuple, list)):
                 raise HostError("UNSCHEDULED")
-            _commands(cmds)
+            _commands(key, cmds)
         if any(k not in ("end", "fall", "injury") or not 1 <= r <= maxr for r, k in rolls):
             raise HostError("ROLL_SLOT")
         if end_after is not None and (not isinstance(end_after, tuple) or len(end_after) != 2
@@ -304,10 +306,10 @@ class Host(base.Host):
 
     def outside_round(self, order, commands, rolls):
         # Only after leaving combat, with the host's resolved order.
-        for cmds in commands.values():
+        for key, cmds in commands.items():
             if not isinstance(cmds, (list, tuple)):
                 raise HostError("COMMAND")
-            _commands(cmds)
+            _commands(key, cmds)
             if any(cmd[0] in ("hit", "push", "native_target") for cmd in cmds):
                 raise Unsupported("Attack and push require a combat slot")
         with _atomic(self):

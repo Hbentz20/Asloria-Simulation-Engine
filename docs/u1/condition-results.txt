@@ -1,0 +1,8 @@
+PASS 1 prone implicit and explicit self
+PASS 2 grab implicit and explicit self
+PASS 3 incap implicit and explicit self
+PASS 4 prone foe targeting another actor refused
+PASS 5 grab foe targeting another actor refused
+PASS 6 incap foe targeting another actor refused
+PASS 7 state, resources, movement, identities and dice unchanged on all refusals
+PASS 8 resolved foe push precedes medic and preserves movement

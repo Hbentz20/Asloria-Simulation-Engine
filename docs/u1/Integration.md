@@ -4,7 +4,16 @@
 
 The maintained positional entry point ran the cleared casualty host with fixed inputs. The disabled driver reproduced all 30 baseline records, and all eight positional comparisons matched. All five acceptance gates passed within the single-patient contract. There were zero failed or blocked scored checks on the final runs. The seven excluded interactions remain bounded.
 
-## Review scope
+## Current branch
+
+Claude cleared [the C1 and C2 repairs](Final-Repair.md) at [88f47ec6dc226661cac9fc6ae15c6c366278eb3e](https://github.com/Hbentz20/Asloria-Simulation-Engine/commit/88f47ec6dc226661cac9fc6ae15c6c366278eb3e). This branch adds a condition-command guard and awaits the creator’s merge decision. The integration is available in the simulation branch only. It has not been merged into main, deployed or promoted beyond Draft.
+
+- **Self conditions.** Use `("prone",)`, `("grab",)` or `("incap",)` on the acting character’s slot. An explicit matching roster key is also valid, for example `("grab", "R")` in R’s slot. The maintained parser rejects another target with `Unsupported` before initiative, movement or action costs. The same guard applies to outside-round commands.
+- **Timing limit.** The host cannot apply Prone, Grabbed or Incapacitated to another character in a foe’s slot. A self command in the affected character’s later slot would apply too late to represent that event. Leave such interactions unsupported.
+- **Resolved pushes.** `actions[(1, "F")] = [("push", "R", 10)]` applies the resolved displacement immediately on the foe’s turn. The next character acts with updated positions, reach, support and load. The push spends no voluntary movement.
+- **Threshold hits.** Each new threshold hit requires a recorded Injury. For native hits, supply d10 and d100 pairs in hit order through `rolls[(round, "injury")]`. See the repair report for scripted dice and targeting.
+
+## Initial integration review
 
 | Item | Pin |
 |---|---|
@@ -17,9 +26,9 @@ The maintained positional entry point ran the cleared casualty host with fixed i
 | n8n PRIMARY, read only | `asloria-full-2026-12-23-18b945ccb3fafc77` |
 | Revisions checked against both inventories | Combat 67, Core Rules 25, Clarity and Conditions 6, Decision log 23 |
 
-[Implementation diff](https://github.com/Hbentz20/Asloria-Simulation-Engine/compare/15d81b154f4ed75b5c5e130c910545105b773103...2179dbef77aaab48afca59bdd2efa6e105ae9508) · [Branch diff including this report](https://github.com/Hbentz20/Asloria-Simulation-Engine/compare/15d81b154f4ed75b5c5e130c910545105b773103...integration/u1-casualty-evacuation-v1) · [Test output](acceptance.txt) · [Integration manifest](../../manifests/u1-v1.sha256)
+[Implementation diff](https://github.com/Hbentz20/Asloria-Simulation-Engine/compare/15d81b154f4ed75b5c5e130c910545105b773103...2179dbef77aaab48afca59bdd2efa6e105ae9508) · [Branch diff including this report](https://github.com/Hbentz20/Asloria-Simulation-Engine/compare/15d81b154f4ed75b5c5e130c910545105b773103...integration/u1-casualty-evacuation-v1) · [Test output](acceptance.txt) · [Current manifest](../../manifests/u1-final.sha256)
 
-The implementation commit is followed by a documentation and manifest commit. All 88 files from the parent remain unchanged. The original manifest verifies 87 files. Its own digest is pinned in the integration manifest. Original documentation and frozen December 18 source references continue to describe their historical scopes.
+The initial integration preserved all 88 parent files. The final branch updates the README and migration notes. Original evidence and frozen December 18 references retain their historical scope.
 
 ## Source identity
 
@@ -64,7 +73,7 @@ The supported scope is one casualty, one-dimensional resolved geometry, baseline
 | X06 | D3 and D3a cover resolved signed pushes. Other unresolved displacement, pulls and contests remain excluded. |
 | X07 | No new opposed rescue from a hostile Grab. |
 
-## Deterministic evidence
+## Initial deterministic evidence
 
 | Gate | Observed | Result |
 |---|---|---|
@@ -81,51 +90,35 @@ Counts overlap. The 96 new combinations cover four reach values, three starting 
 
 During development a frozen travel import conflicted with the maintained module and the origin guard rejected it. The harness now preloads the pinned travel module. A deliberately incomplete Mortal injury tape exposed an index error after resource use. The maintained boundary now restores state and reports malformed input. Both were corrected before the final runs. Repeated runs produced identical text and all ten JSON digests. The frozen comparison, integration ledger, summary and engine controls were byte-identical to their original baselines. Final scored failures and blocks were zero.
 
-## Reproduce and inspect
+## Verify the final branch
 
-Use CPython 3.12.16 with assertions enabled, GNU patch, sha256sum and a POSIX shell. Run from a clean branch checkout. The maintained script runs the historical controls and controlled U1 verifier inside a disposable copy, then checks the corrected sources and public entry point. No external ZIP or package installation is needed.
+Run from a clean checkout of `integration/u1-casualty-evacuation-v1` with CPython 3.12.16, assertions enabled, GNU patch, sha256sum, diff and a POSIX shell. The maintained script includes the historical controls, controlled U1 replay, frozen acceptance and disabled equivalence comparisons.
 
 ```sh
-git switch integration/u1-casualty-evacuation-v1
+set -eu
+sha256sum --quiet -c manifests/u1-final.sha256
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+python3 -I -S -B tests/deterministic/u1_conditions.py > "$tmp/conditions"
+diff -u docs/u1/condition-results.txt "$tmp/conditions"
+sh tests/regression/maintained.sh > "$tmp/maintained"
+diff -u docs/u1/acceptance.txt "$tmp/maintained"
+python3 -I -S -B tests/deterministic/u1_repairs.py > "$tmp/repairs"
+diff -u docs/u1/repair-results.txt "$tmp/repairs"
+```
+
+The [condition checks](condition-results.txt) cover three valid self commands, three rejected cross-character commands, state preservation and the foe-first push. Compare the other two runs to the unchanged [maintained output](acceptance.txt) and [repair results](repair-results.txt).
+
+The [final manifest](../../manifests/u1-final.sha256) lists every tracked path except itself, sorted by path in byte order. Its SHA-256 identifies the integration contents. Git supplies the exact commit and tree identifiers independently. The historical checksums in `manifests/hashes.sha256`, `manifests/u1-v1.sha256` and `docs/u1/repair.sha256` belong to the Stage 2A, original integration and repair checkouts respectively. Keep those files unchanged.
+
+```sh
 git rev-parse HEAD
-sha256sum --quiet -c manifests/hashes.sha256
-sha256sum --quiet -c manifests/u1-v1.sha256
-(cd candidates/u1/host_v2 && sha256sum -c candidate.sha256)
-python3 -I -S -B tests/deterministic/control.py
-sh tests/regression/u1.sh
-result=$(mktemp)
-sh tests/regression/maintained.sh > "$result" && diff -u docs/u1/acceptance.txt "$result"
-rm -f "$result"
-git diff --name-status 15d81b154f4ed75b5c5e130c910545105b773103 HEAD
-git diff --binary 15d81b154f4ed75b5c5e130c910545105b773103 HEAD
+git rev-parse 'HEAD^{tree}'
+sha256sum manifests/u1-final.sha256
+git diff --name-status 88f47ec6dc226661cac9fc6ae15c6c366278eb3e HEAD
+git diff 88f47ec6dc226661cac9fc6ae15c6c366278eb3e HEAD -- sims/casualty.py
 ```
 
-### Exact changed files
+## Rollback and decision
 
-All 17 paths are additions. The first ten are the intact source, tests and pins required by the cleared replay.
-
-```text
-candidates/u1/host_v2/acceptance.py
-candidates/u1/host_v2/base.sha256
-candidates/u1/host_v2/candidate.sha256
-candidates/u1/host_v2/check_reach.py
-candidates/u1/host_v2/evacuation.py
-candidates/u1/host_v2/focused.py
-candidates/u1/host_v2/replay.sh
-candidates/u1/host_v2/test_host.py
-candidates/u1/host_v2/u1_events.py
-candidates/u1/host_v2/verify.py
-docs/u1/Integration.md
-docs/u1/acceptance.txt
-manifests/u1-v1.sha256
-sims/casualty.py
-sims/positional.py
-tests/deterministic/maintained.py
-tests/regression/maintained.sh
-```
-
-### Rollback and remaining work
-
-Omit the host to disable U1. For a complete rollback, switch a clean checkout to main or detach at the recorded parent. No migration or persisted workflow state needs reversal. To retain history on the isolated branch, revert the report commit first and then the implementation commit. Do this only if the branch tip still matches the reviewed revision.
-
-No acceptance repair remains within this scope. The branch awaits separate creator review and approval before any merge. U1 stays Draft and off by default.
+Omit the host to disable U1. To inspect the cleared predecessor, use `git switch --detach 88f47ec6dc226661cac9fc6ae15c6c366278eb3e` in a clean checkout. To reverse only the final preparation while keeping branch history, verify that the branch tip is the reviewed preparation commit and revert that commit on the isolated branch. No deployment or persisted workflow state needs reversal.
